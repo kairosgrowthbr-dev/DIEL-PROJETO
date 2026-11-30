@@ -1,0 +1,1 @@
+import{PE as e,mD as t}from"./6ec9a0fa.D_5mz3Xq.js";import{nn as n,vt as r}from"./630ba094.DYFcPoTB.js";function i({children:i,size:a=`medium`,ignoreBranding:o=!1}){let{primaryButton:{typography:{size:s}={}}}=t();return a&&!s||o?r(e,{size:a,children:i}):r(n,{children:i})}export{i as t};

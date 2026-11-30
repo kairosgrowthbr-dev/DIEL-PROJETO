@@ -1,0 +1,1 @@
+import{Pt as e}from"./630ba094.DYFcPoTB.js";import{Mt as t,TE as n}from"./6ec9a0fa.D_5mz3Xq.js";function r(){let{shop:{id:r}}=n(),i=t();return e(()=>!!i.value.get(r)?.length)}export{r as t};

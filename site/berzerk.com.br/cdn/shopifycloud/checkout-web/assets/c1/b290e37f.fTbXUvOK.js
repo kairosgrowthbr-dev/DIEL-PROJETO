@@ -1,0 +1,1 @@
+var e=e=>e.toUpperCase(),t=e=>e.toLowerCase();function n(t){return t?t.map(t=>e(t)):[]}export{n,t as r,e as t};

@@ -1,0 +1,1 @@
+function e(e){return{value:e.amount.toString(),currency:e.currencyCode.toUpperCase()}}function t(t){if(t?.amount!=null&&Number.isFinite(t.amount)&&t.currencyCode)return e({amount:t.amount,currencyCode:t.currencyCode})}export{e as n,t};

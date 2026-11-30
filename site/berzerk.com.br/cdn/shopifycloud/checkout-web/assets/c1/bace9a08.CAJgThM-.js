@@ -1,0 +1,1 @@
+import{TE as e}from"./6ec9a0fa.D_5mz3Xq.js";function t(){let{shopPay:t}=e();return t}export{t};

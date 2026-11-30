@@ -1,0 +1,1 @@
+import{Sy as e,md as t}from"./6ec9a0fa.D_5mz3Xq.js";function n(n,r,i,a){if(!n)return!1;let{expired:o,supportsInstallmentsInterestLoan:s}=n,c=e(r.value);return!!(o||i.value&&!t(n,c)||a.value&&!s)}export{n as t};

@@ -1,0 +1,1 @@
+import{Xt as e}from"./630ba094.DYFcPoTB.js";import{TE as t}from"./6ec9a0fa.D_5mz3Xq.js";function n({isPayWithApplePayFlow:n}){let{checkout:{wallets:r}}=t(),i=n?`payWithApplePayButtonStatus`:`buttonStatus`,a=e(e=>r.applePay.set(i,e),[r,i]);return{buttonStatus:r.applePay[i],setButtonStatus:a}}export{n as t};

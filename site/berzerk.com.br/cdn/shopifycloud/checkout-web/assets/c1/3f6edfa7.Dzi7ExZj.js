@@ -1,0 +1,1 @@
+import{hE as e,pE as t}from"./6ec9a0fa.D_5mz3Xq.js";var n=class extends e{constructor(...e){super(...e),this.name=`InvalidPlacementError`}},r=class extends t{constructor(...e){super(...e),this.name=`AddressAutocompleteSignalAbortedError`}};export{n,r as t};

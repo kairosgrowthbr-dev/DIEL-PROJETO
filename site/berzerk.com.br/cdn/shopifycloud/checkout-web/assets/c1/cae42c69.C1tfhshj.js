@@ -1,0 +1,1 @@
+function e(e){return!!(e.analyticsProcessingAllowed||e.marketingAllowed)}export{e as t};

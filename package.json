@@ -1,0 +1,10 @@
+{
+  "name": "diel-projeto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Projeto DIEL - site local (espelho de berzerk.com.br)",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

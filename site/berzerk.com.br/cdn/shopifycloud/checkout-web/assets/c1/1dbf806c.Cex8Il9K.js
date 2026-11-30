@@ -1,0 +1,1 @@
+import{Pt as e}from"./630ba094.DYFcPoTB.js";import{AT as t,TE as n,WC as r}from"./6ec9a0fa.D_5mz3Xq.js";function i(){let{checkout:{negotiator:i}}=n(),a=i.parts.paymentLines;return e(()=>{let[e]=r(a.value,[t.AmazonPay]);return e})}export{i as t};

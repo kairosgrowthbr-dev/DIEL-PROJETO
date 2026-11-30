@@ -1,0 +1,1 @@
+function e(e,t){return e?!e.billingAddressValid||!e.billingAddress?.address?.countryCode||!t?.includes(e.billingAddress.address.countryCode):!1}export{e as t};
