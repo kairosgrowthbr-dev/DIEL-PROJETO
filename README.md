@@ -29,11 +29,25 @@ npm start            # http://localhost:3000 e http://<IP-da-rede>:3000
 PORT=3001 npm start  # outra porta
 ```
 
+## Catálogo de produtos
+
+Os produtos do DIEL ficam em um arquivo só: `site/berzerk.com.br/diel/produtos.json`.
+
+- **Vitrine na página inicial:** quando o arquivo tem produtos, as seções de produtos do site original somem e entra uma seção por categoria, com foto, nome, preço e parcelas. Com a lista vazia, a página inicial fica exatamente como está.
+- **Página de cada produto:** clicar no cartão abre `/produto/<slug>`, com galeria (miniaturas no computador, deslizar com o dedo no celular, zoom ao passar o mouse), tamanho e cor, preço, parcelas, descrição e "Você também pode gostar". Links antigos `/products/<slug>` vão para ela.
+- **Fotos:** em `site/berzerk.com.br/diel/fotos/<slug>/`, de preferência com fundo branco. A primeira foto da lista é a do cartão.
+- **WhatsApp, parcelas e desconto no Pix:** `site/berzerk.com.br/diel/config.js`. Sem WhatsApp, o botão aparece como "Consultar disponibilidade".
+
+Formato de cada produto e categoria: `site/berzerk.com.br/diel/LEIA-ME.md`.
+
 ## Onde editar
 
 | O quê | Onde |
 | --- | --- |
 | Página inicial | `site/berzerk.com.br/index.html` |
+| Produtos, preços e categorias | `site/berzerk.com.br/diel/produtos.json` |
+| Fotos dos produtos | `site/berzerk.com.br/diel/fotos/<slug>/` |
+| Visual da vitrine e da página de produto | `site/berzerk.com.br/diel/catalogo.css` e `produto.css` |
 | Servidor (porta, rotas) | `server.js` |
 
-Páginas que não foram copiadas (produtos, coleções) caem na página inicial.
+Páginas que não foram copiadas (coleções etc.) caem na página inicial.

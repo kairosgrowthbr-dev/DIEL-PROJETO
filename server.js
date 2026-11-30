@@ -35,7 +35,24 @@ function resolveFile(urlPath) {
   return null;
 }
 
+const PRODUTO_PAGE = path.join(ROOT, 'produto.html');
+
 http.createServer((req, res) => {
+  const urlPath = req.url.split('?')[0].split('#')[0];
+  // Catálogo DIEL: /produto/<slug> mostra a página de produto;
+  // links antigos /products/<slug> (do site original) vão para ela.
+  const antigo = urlPath.match(/^\/products\/([^/]+)\/?$/);
+  if (antigo) {
+    res.writeHead(302, { Location: `/produto/${antigo[1]}` });
+    return res.end();
+  }
+  if (/^\/produto\/[^/]+\/?$/.test(urlPath)) {
+    return fs.readFile(PRODUTO_PAGE, 'utf8', (err, data) => {
+      if (err) { res.writeHead(500); return res.end('Erro'); }
+      res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-cache' });
+      res.end(data);
+    });
+  }
   const file = resolveFile(req.url);
   // Páginas não espelhadas (produtos, coleções...) caem na home.
   const target = file || (path.extname(req.url.split('?')[0]) ? null : path.join(ROOT, 'index.html'));
