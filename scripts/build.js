@@ -26,6 +26,8 @@ const produtos = dados.produtos.map((p) => ({ ...p, slug: slug(p.marca + ' ' + p
 const cats = dados.categorias.filter((c) => produtos.some((p) => p.categoria === c));
 const marcas = [...new Set(produtos.map((p) => p.marca))];
 const doCat = (c) => produtos.filter((p) => p.categoria === c);
+const zap = (dados.whatsapp || '').replace(/\D/g, '');
+const atend = { nome: 'Atendimento', foto: '', ...(dados.atendente || {}) };
 
 const ic = {
   busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -36,6 +38,8 @@ const ic = {
   alvo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
   escudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
   tabela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 9v12"/></svg>',
+  verif: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#0b141a" stroke-width="2"/></svg>',
+  enviar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg>',
   raio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
   zap: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>'
 };
@@ -57,7 +61,8 @@ function head(titulo, desc) {
 <link rel="stylesheet" href="/assets/diel.css?v=${versao}">
 </head>
 <body>
-<div class="bg" aria-hidden="true"><canvas id="fx"></canvas><div class="bg__scales"></div><div class="bg__glow"></div></div>`;
+<div class="bg" aria-hidden="true"><div class="bg__aura bg__aura--a"></div><div class="bg__aura bg__aura--b"></div><div class="bg__aura bg__aura--c"></div><div class="bg__dots"></div><div class="bg__glow"></div><canvas id="fx"></canvas><div class="bg__vig"></div><div class="bg__grain"></div></div>
+<div class="prog" aria-hidden="true"><i></i></div>`;
 }
 
 function topo(atual) {
@@ -83,7 +88,7 @@ function rodape() {
   return `<footer class="ft"><div class="wrap">
   <div class="ft__g">
     <div>${logo()}<p>Suplementos originais das melhores marcas, para o seu treino e a sua rotina.</p></div>
-    <div><h4>Loja</h4><ul><li><a href="/">Início</a></li><li><a href="/produtos/">Todos os produtos</a></li>${cats.slice(0, 2).map((c) => `<li><a href="/produtos/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
+    <div><h4>Loja</h4><ul>${zap ? `<li><a href="https://wa.me/${zap}" target="_blank" rel="noopener">WhatsApp</a></li>` : ""}<li><a href="/">Início</a></li><li><a href="/produtos/">Todos os produtos</a></li>${cats.slice(0, 2).map((c) => `<li><a href="/produtos/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
     <div><h4>Categorias</h4><ul>${cats.slice(2).map((c) => `<li><a href="/produtos/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
   </div>
   <div class="ft__b"><span>© ${new Date().getFullYear()} ${esc(LOJA)} Suplementos</span><span>Suplementos alimentares não substituem uma alimentação equilibrada.</span></div>
@@ -99,11 +104,21 @@ function rodape() {
     <button class="btn btn--ghost" data-close>Continuar comprando</button>
   </div>
 </div></aside>
-<div class="toast" role="status" aria-live="polite"></div>`;
+<div class="toast" role="status" aria-live="polite"></div>
+${zap ? `<div class="wz">
+  <div class="wz__win" role="dialog" aria-label="Conversa com ${esc(atend.nome)} no WhatsApp">
+    <div class="wz__h"><img src="${atend.foto}" alt="" width="42" height="42"><div><b>${esc(atend.nome)} · ${esc(LOJA)} ${ic.verif}</b><small>online</small></div><button class="wz__x" aria-label="Fechar conversa">×</button></div>
+    <div class="wz__b" aria-live="polite"><span class="wz__day">HOJE</span></div>
+    <div class="wz__q"></div>
+    <form class="wz__f"><input type="text" placeholder="Digite uma mensagem" aria-label="Mensagem" autocomplete="off"><button type="submit" aria-label="Enviar">${ic.enviar}</button></form>
+  </div>
+  <div class="wz__peek" role="button" tabindex="0"><b>${esc(atend.nome)} · ${esc(LOJA)}</b><span></span><button type="button" aria-label="Dispensar">×</button></div>
+  <button class="wz__btn" aria-label="Conversar com ${esc(atend.nome)} no WhatsApp"><img src="${atend.foto}" alt="" width="66" height="66"><span class="wz__ico">${ic.zap}</span><span class="wz__n">1</span></button>
+</div>` : ''}`;
 }
 
 function scripts(extra) {
-  const D = { loja: LOJA, whatsapp: (dados.whatsapp || '').replace(/\D/g, ''), ...extra };
+  const D = { loja: LOJA, whatsapp: zap, atendente: atend.nome, foto: atend.foto, ...extra };
   return `<script>window.DIEL=${JSON.stringify(D).replace(/</g, '\\u003c')}</script>
 <script src="/assets/diel.js?v=${versao}" defer></script>
 </body>
@@ -157,12 +172,14 @@ function banner() {
 const destaque = ['01-whey-max', '10-creatina-max', '08-crack-demons', '04-mass-titanium', '06-thermo-flame', '21-omega3-oficialfarma']
   .map((id) => produtos.find((p) => p.id === id)).filter((p) => p && p.img);
 const anel = destaque.map((p, i) => `<a class="ring__it" href="/produto/${p.slug}/" style="--i:${i}" aria-label="${esc(p.marca + ' ' + p.nome)}"><img src="${p.img}" alt="" width="800" height="800"></a>`).join('');
-const tiles = cats.map((c) => {
+const tiles = cats.map((c, i) => {
   const ps = doCat(c), capa = ps.find((p) => p.img), min = Math.min(...ps.map((p) => p.preco));
   return `<a class="tile rv" href="/produtos/#cat-${slug(c)}"><div class="tile__in">
+    <span class="tile__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
     <div class="tile__img">${capa ? `<img src="${capa.img}" alt="" loading="lazy" width="800" height="800">` : ''}</div>
-    <div class="tile__tx"><b>${esc(c)}</b><span>${ps.length} ${ps.length > 1 ? 'produtos' : 'produto'} · a partir de R$ ${valor(min)}</span></div>
+    <div class="tile__tx"><small>${ps.length} ${ps.length > 1 ? 'produtos' : 'produto'}</small><b>${esc(c)}</b><span>a partir de <strong>R$ ${valor(min)}</strong></span></div>
     <span class="tile__go" aria-hidden="true">${ic.seta}</span>
+    <span class="tile__shine" aria-hidden="true"></span>
   </div></a>`;
 }).join('');
 
@@ -174,12 +191,12 @@ ${topo('home')}
 <section class="intro"><div class="wrap intro__g">
   <div class="intro__tx">
     <p class="eyebrow rv">${esc(LOJA)} · Suplementos</p>
-    <h1 class="h3d rv">Força para o seu treino.<br><span>Resultado na sua rotina.</span></h1>
+    <h1 class="h3d rv"><em>Força</em> para o seu treino.<br><span><em class="vinho">Resultado</em> na sua rotina.</span></h1>
     <p class="lead rv">Whey, creatina, pré-treino, vitaminas e acessórios das marcas que você já confia. Tudo num só lugar, com tabela nutricional e modo de uso de cada produto.</p>
     <div class="cta rv"><a class="btn" href="/produtos/">Conhecer os produtos ${ic.seta}</a><a class="btn btn--ghost" href="#categorias">Ver categorias</a></div>
     <ul class="stats rv"><li><b>${produtos.length}</b><span>produtos</span></li><li><b>${cats.length}</b><span>categorias</span></li><li><b>${marcas.length}</b><span>marcas</span></li></ul>
   </div>
-  <div class="ring-wrap" aria-label="Produtos em destaque"><div class="ring" style="--n:${destaque.length}">${anel}</div><div class="ring__floor"></div></div>
+  <div class="ring-wrap" aria-label="Produtos em destaque"><div class="ring" style="--n:${destaque.length}">${anel}</div><div class="ring__floor"></div><canvas class="raios" aria-hidden="true"></canvas></div>
 </div></section>
 
 <section class="why"><div class="wrap why__g">
@@ -199,7 +216,7 @@ ${topo('home')}
 </div></section>
 </main>
 ${rodape()}
-${scripts({})}`;
+${scripts({ pagina: 'home' })}`;
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
 
 // ---------- página de produtos (colunas: categorias | produtos) ----------
@@ -309,7 +326,7 @@ ${topo('')}
   <div class="grid">${rel.map(card).join('\n')}</div>
 </div></section>
 ${rodape()}
-${scripts({ produto: { slug: p.slug, nome: p.nome, marca: p.marca, preco: p.preco, img: p.img || '' } })}`;
+${scripts({ pagina: 'produto', produto: { slug: p.slug, nome: p.nome, marca: p.marca, preco: p.preco, img: p.img || '', tamanho: p.tamanho, categoria: p.categoria } })}`;
 
   const dir = path.join(OUT, 'produto', p.slug);
   fs.mkdirSync(dir, { recursive: true });

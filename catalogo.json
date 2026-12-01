@@ -2,7 +2,8 @@
   "loja": "Black Dragons",
   "titulo": "Suplementos",
   "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
-  "whatsapp": "",
+  "whatsapp": "+55 54 8101-1660",
+  "atendente": { "nome": "Diel", "foto": "/assets/diel.png" },
   "categorias": [
     "Whey protein",
     "Hipercalórico",

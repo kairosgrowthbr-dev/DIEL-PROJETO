@@ -19,11 +19,12 @@
   var cv = $('#fx');
   if (cv && cv.getContext && !reduz) {
     var cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), P = [];
-    var qtd = function () { return Math.round(Math.min(90, (innerWidth * innerHeight) / 16000)); };
+    var qtd = function () { return Math.round(Math.min(160, (innerWidth * innerHeight) / 9000)); };
     function nova(inicio) {
-      var z = Math.random() * 0.85 + 0.15;
-      return { x: Math.random() * W, y: inicio ? Math.random() * H : H + 10, z: z, r: (Math.random() * 1.6 + 0.6) * z * dpr,
-        vy: (0.25 + Math.random() * 0.6) * z * dpr, fase: Math.random() * 6.28, osc: 0.4 + Math.random() * 0.8, a: 0.25 + Math.random() * 0.55 };
+      var z = Math.random() * 0.85 + 0.15, red = Math.random() < 0.35;
+      return { x: Math.random() * W, y: inicio ? Math.random() * H : H + 10, z: z, r: (Math.random() * 1.8 + 0.7) * z * dpr,
+        vy: (0.3 + Math.random() * 0.75) * z * dpr, fase: Math.random() * 6.28, osc: 0.4 + Math.random() * 0.8, a: 0.3 + Math.random() * 0.6,
+        cor: red ? '255,' + (40 + Math.round(Math.random() * 50)) + ',' + (60 + Math.round(Math.random() * 30)) : '255,255,255' };
     }
     function tam() {
       W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
@@ -43,12 +44,80 @@
         var x = p.x - px * 40 * p.z * dpr, y = p.y - py * 30 * p.z * dpr;
         var a = p.a * (0.6 + 0.4 * Math.sin(t * 3 + p.fase)) * Math.min(1, p.y / (H * 0.25));
         cx.beginPath(); cx.arc(x, y, p.r, 0, 6.283);
-        cx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')'; cx.fill();
-        if (p.z > 0.75) { cx.beginPath(); cx.arc(x, y, p.r * 4, 0, 6.283); cx.fillStyle = 'rgba(255,255,255,' + (a * 0.08).toFixed(3) + ')'; cx.fill(); }
+        cx.fillStyle = 'rgba(' + p.cor + ',' + a.toFixed(3) + ')'; cx.fill();
+        if (p.z > 0.6) { cx.beginPath(); cx.arc(x, y, p.r * 4.5, 0, 6.283); cx.fillStyle = 'rgba(' + p.cor + ',' + (a * 0.1).toFixed(3) + ')'; cx.fill(); }
       }
       requestAnimationFrame(passo);
     }
     requestAnimationFrame(passo);
+  }
+
+  /* ---------- cabeçalho flutuante + barra de progresso ---------- */
+  var hd = $('.hd'), prog = $('.prog i'), tkp = false;
+  function rola() {
+    if (tkp) return; tkp = true;
+    requestAnimationFrame(function () {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, pageYOffset / max)) : 0;
+      if (prog) prog.style.setProperty('--p', p.toFixed(4));
+      if (hd) hd.classList.toggle('rolou', pageYOffset > 30);
+      tkp = false;
+    });
+  }
+  window.addEventListener('scroll', rola, { passive: true }); window.addEventListener('resize', rola); rola();
+
+  /* ---------- raios sobre o anel 3D ---------- */
+  var rc = $('.raios');
+  if (rc && rc.getContext && !reduz) {
+    var rx = rc.getContext('2d'), rwp = rc.parentNode, RW, RH, rd = Math.min(devicePixelRatio || 1, 2);
+    var rtam = function () { RW = rc.width = rc.offsetWidth * rd; RH = rc.height = rc.offsetHeight * rd; };
+    rtam(); window.addEventListener('resize', rtam);
+    function caminho(x1, y1, x2, y2, des) {
+      var pts = [[x1, y1], [x2, y2]];
+      for (var k = 0; k < 6; k++) {
+        var n = [pts[0]];
+        for (var i = 1; i < pts.length; i++) {
+          var a = pts[i - 1], b = pts[i], mxp = (a[0] + b[0]) / 2, myp = (a[1] + b[1]) / 2;
+          n.push([mxp + (Math.random() - 0.5) * des, myp + (Math.random() - 0.5) * des * 0.35], b);
+        }
+        pts = n; des *= 0.55;
+      }
+      return pts;
+    }
+    function traca(pts, larg, alfa) {
+      rx.beginPath(); rx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) rx.lineTo(pts[i][0], pts[i][1]);
+      rx.lineJoin = 'miter';
+      rx.shadowBlur = 26 * rd; rx.shadowColor = 'rgba(255,40,70,' + alfa + ')';
+      rx.strokeStyle = 'rgba(255,70,95,' + (alfa * 0.8) + ')'; rx.lineWidth = larg * 3 * rd; rx.stroke();
+      rx.shadowBlur = 10 * rd; rx.shadowColor = 'rgba(255,255,255,' + alfa + ')';
+      rx.strokeStyle = 'rgba(255,255,255,' + alfa + ')'; rx.lineWidth = larg * rd; rx.stroke();
+    }
+    function raio() {
+      if (document.hidden) return setTimeout(raio, 1500);
+      var bolts = [], n = Math.random() < 0.35 ? 2 : 1;
+      for (var j = 0; j < n; j++) {
+        var x1 = RW * (0.2 + Math.random() * 0.6), x2 = RW * (0.3 + Math.random() * 0.4), y2 = RH * (0.38 + Math.random() * 0.18);
+        var main = caminho(x1, 0, x2, y2, RW * 0.28), b = { main: main, ramos: [] };
+        for (var r = 0; r < 3; r++) {
+          var s = main[Math.floor(main.length * (0.25 + Math.random() * 0.5))];
+          b.ramos.push(caminho(s[0], s[1], s[0] + (Math.random() - 0.5) * RW * 0.3, s[1] + RH * (0.08 + Math.random() * 0.14), RW * 0.08));
+        }
+        bolts.push(b);
+      }
+      var t0 = performance.now(), dur = 650;
+      rwp.classList.add('flash');
+      (function anima(t) {
+        var k = (t - t0) / dur; rx.clearRect(0, 0, RW, RH);
+        if (k >= 1) { rwp.classList.remove('flash'); return; }
+        var alfa = k < 0.12 ? 1 : k < 0.22 ? 0.25 : k < 0.32 ? 0.95 : Math.max(0, 1 - (k - 0.32) / 0.68);
+        bolts.forEach(function (b) { traca(b.main, 1.6, alfa); b.ramos.forEach(function (rm) { traca(rm, 0.8, alfa * 0.7); }); });
+        if (k > 0.4) rwp.classList.remove('flash');
+        requestAnimationFrame(anima);
+      })(t0);
+      setTimeout(raio, 1400 + Math.random() * 2600);
+    }
+    setTimeout(raio, 900);
   }
 
   /* ---------- inclinação 3D ---------- */
@@ -196,7 +265,7 @@
     if (a === 'x') c.splice(i, 1);
     grava(c);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { abreCarrinho(false); abreMenu(false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { abreCarrinho(false); abreMenu(false); if (window.__wzFecha) window.__wzFecha(); } });
 
   function desenha() {
     var c = le(), n = 0, tot = 0;
@@ -225,6 +294,101 @@
 
   var toast = $('.toast'), tt;
   function avisa(t) { if (!toast) return; toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2200); }
+
+  /* ---------- Diel no WhatsApp: conversa simulada que leva ao WhatsApp de verdade ---------- */
+  var wz = $('.wz');
+  if (wz && D.whatsapp) {
+    var nome = D.atendente || 'Diel', corpo = $('.wz__b', wz), qr = $('.wz__q', wz), stt = $('.wz__h small', wz);
+    var peek = $('.wz__peek', wz), badge = $('.wz__n', wz), iniciou = false, aberto = false;
+    var hora = function () { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
+    var escH = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var linkZap = function (txt) { return 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(txt); };
+    var P = D.produto, car = le(), totCar = car.reduce(function (s, it) { return s + it.qtd * it.preco; }, 0), nCar = car.reduce(function (s, it) { return s + it.qtd; }, 0);
+    var h = new Date().getHours(), saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+
+    var gancho = P ? 'Curtiu o ' + P.nome + '? Posso te ajudar 👊'
+      : nCar ? 'Vi que tem ' + nCar + (nCar > 1 ? ' itens' : ' item') + ' no seu carrinho. Fecho com você?'
+      : D.pagina === 'produtos' ? 'Precisa de ajuda pra escolher? Me chama!' : saud + '! Bora montar seu stack? 💪';
+    $('span', peek).textContent = gancho;
+
+    function bolha(html, quem) {
+      var m = document.createElement('div'); m.className = 'wz__m ' + quem;
+      m.innerHTML = html + '<time>' + hora() + '</time>'; corpo.appendChild(m); corpo.scrollTop = corpo.scrollHeight; return m;
+    }
+    function digita(ms) {
+      return new Promise(function (ok) {
+        stt.textContent = 'digitando…'; stt.classList.add('dig');
+        var t = document.createElement('div'); t.className = 'wz__typing'; t.innerHTML = '<i></i><i></i><i></i>';
+        corpo.appendChild(t); corpo.scrollTop = corpo.scrollHeight;
+        setTimeout(function () { t.remove(); stt.textContent = 'online'; stt.classList.remove('dig'); ok(); }, ms);
+      });
+    }
+    function fala(lista) {
+      return lista.reduce(function (pr, html) {
+        return pr.then(function () { return digita(Math.min(1900, 500 + html.replace(/<[^>]+>/g, '').length * 22)); }).then(function () { bolha(html, 'dele'); });
+      }, Promise.resolve());
+    }
+    function botoes(op) {
+      qr.innerHTML = '';
+      op.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = o.t;
+        b.addEventListener('click', function () { responde(o.t, o.msg); });
+        qr.appendChild(b);
+      });
+    }
+    function chamaZap(msg) {
+      return fala(['Perfeito! Te chamo agora no meu WhatsApp, é só tocar no botão 👇']).then(function () {
+        var a = document.createElement('a'); a.className = 'wz__go'; a.href = linkZap(msg); a.target = '_blank'; a.rel = 'noopener';
+        a.innerHTML = $('.wz__ico', wz).innerHTML + ' Continuar no WhatsApp';
+        corpo.appendChild(a); corpo.scrollTop = corpo.scrollHeight;
+        setTimeout(function () { window.open(a.href, '_blank', 'noopener'); }, 1200);
+      });
+    }
+    function responde(txt, msg) {
+      qr.innerHTML = ''; bolha(escH(txt), 'eu'); chamaZap(msg || txt);
+    }
+    function inicia() {
+      if (iniciou) return; iniciou = true;
+      var abre = ['Olá! Aqui é o <strong>' + escH(nome) + '</strong>, da <strong>' + escH(D.loja) + '</strong> 🐉'];
+      var ops;
+      if (P) {
+        abre.push('Vi que você está olhando o <strong>' + escH(P.nome) + '</strong> da ' + escH(P.marca) + ':' +
+          '<a class="prod" href="#" onclick="return false"><img src="' + P.img + '" alt=""><span><b>' + escH(P.nome) + ' ' + escH(P.tamanho || '') + '</b><br>R$ ' + P.preco.toFixed(2).replace('.', ',') + '</span></a>');
+        abre.push('Quer que eu separe um pra você? Também tiro qualquer dúvida sobre sabor, uso ou resultado.');
+        ops = [{ t: 'Quero comprar esse', msg: 'Olá ' + nome + '! Quero comprar o ' + P.marca + ' ' + P.nome + ' ' + (P.tamanho || '') + ' (R$ ' + P.preco.toFixed(2).replace('.', ',') + ').' },
+          { t: 'Tenho uma dúvida', msg: 'Olá ' + nome + '! Tenho uma dúvida sobre o ' + P.marca + ' ' + P.nome + '.' }];
+      } else if (nCar) {
+        abre.push('Vi que você já separou <strong>' + nCar + (nCar > 1 ? ' itens' : ' item') + '</strong> no carrinho (R$ ' + totCar.toFixed(2).replace('.', ',') + '). Fecho seu pedido agora mesmo!');
+        ops = [{ t: 'Fechar meu pedido', msg: 'Olá ' + nome + '! Quero fechar este pedido:\n' + car.map(function (it) { return '• ' + it.qtd + 'x ' + it.marca + ' ' + it.nome + (it.sabor ? ' (' + it.sabor + ')' : ''); }).join('\n') + '\nTotal: R$ ' + totCar.toFixed(2).replace('.', ',') },
+          { t: 'Tirar uma dúvida', msg: 'Olá ' + nome + '! Tenho uma dúvida antes de fechar meu pedido.' }];
+      } else {
+        abre.push(D.pagina === 'produtos' ? 'Tá procurando whey, creatina ou pré-treino? Me fala seu objetivo que eu te indico o melhor.' : 'Me conta seu objetivo que eu te indico os produtos certos 💪');
+        ops = [{ t: 'Ganhar massa', msg: 'Olá ' + nome + '! Quero ganhar massa muscular. O que você me indica?' },
+          { t: 'Secar / definir', msg: 'Olá ' + nome + '! Quero secar e definir. O que você me indica?' },
+          { t: 'Mais energia no treino', msg: 'Olá ' + nome + '! Quero mais energia no treino. O que você me indica?' }];
+      }
+      fala(abre).then(function () { botoes(ops); });
+    }
+    function abre(v) {
+      aberto = v; wz.classList.toggle('aberto', v); peek.classList.remove('on'); badge.classList.remove('on');
+      if (v) { inicia(); setTimeout(function () { $('.wz__f input', wz).focus({ preventScroll: true }); }, 400); }
+    }
+    window.__wzFecha = function () { if (aberto) abre(false); };
+    $('.wz__btn', wz).addEventListener('click', function () { abre(!aberto); });
+    $('.wz__x', wz).addEventListener('click', function () { abre(false); });
+    peek.addEventListener('click', function (e) { if (e.target.closest('button')) { peek.classList.remove('on'); e.stopPropagation(); return; } abre(true); });
+    $('.wz__f', wz).addEventListener('submit', function (e) {
+      e.preventDefault(); var i = $('input', this), v = i.value.trim(); if (!v) return; i.value = '';
+      if (!iniciou) { iniciou = true; }
+      responde(v, 'Olá ' + nome + '! ' + v);
+    });
+    // a mensagem aparece sozinha depois de alguns segundos, como uma notificação
+    var visto = false; try { visto = sessionStorage.getItem('wz-visto') === '1'; } catch (e) {}
+    setTimeout(function () {
+      if (aberto) return; badge.classList.add('on');
+      if (!visto) { peek.classList.add('on'); try { sessionStorage.setItem('wz-visto', '1'); } catch (e) {} setTimeout(function () { peek.classList.remove('on'); }, 9000); }
+    }, P ? 4500 : 6000);
+  }
 
   /* ---------- página de produto ---------- */
   var pi = $('.pi');
