@@ -57,7 +57,7 @@ function head(titulo, desc) {
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/diel.css?v=${versao}">
 </head>
 <body>
@@ -171,11 +171,10 @@ function banner() {
 }
 
 // ---------- faixa animada entre o banner e a apresentação (textos em catalogo.json -> "faixa") ----------
-function faixa() {
-  const itens = dados.faixa || [];
+function faixa(itens = dados.faixa || [], extra = '', vezes = 4) {
   if (!itens.length) return '';
-  const trilho = (lista) => { const um = lista.map((t) => `<span>${esc(t)}</span>`).join(''); return `<div class="tk__trk">${um}${um}${um}${um}</div>`; };
-  return `<div class="ponte"><div class="tk" role="marquee" aria-label="${esc(itens.join(' · '))}">${trilho(itens)}</div></div>`;
+  const um = itens.map((t) => `<span>${esc(t)}</span>`).join('');
+  return `<div class="ponte${extra}"><div class="tk" role="marquee" aria-label="${esc(itens.join(' · '))}"><div class="tk__trk">${um.repeat(vezes)}</div></div></div>`;
 }
 
 // ---------- home: apresentação ----------
@@ -347,13 +346,8 @@ ${topo('')}
     <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/produtos/#cat-${p.cat}">${esc(p.categoria)}</a><span>/</span><b>${esc(p.nome)}</b></nav>
     <div class="pdp__g">
       <div class="stage">
-        <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}
-          <span class="stage__tag">${esc(p.categoria)}</span><span class="stage__tag stage__tag--r">${esc(p.tamanho)}</span></div>
-        <ul class="stage__info">
-          <li>${ic.raio}<span><b>Tele-entrega</b>Gramado e Canela</span></li>
-          <li>${ic.zap}<span><b>Pedido rápido</b>Pelo WhatsApp</span></li>
-          <li>${ic.tabela}<span><b>Tudo explicado</b>Tabela e modo de uso</span></li>
-        </ul>
+        <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}</div>
+        ${faixa(['Tele-entrega', 'Pedido rápido', 'Tudo explicado'], ' ponte--mini', 8)}
       </div>
       <div class="pi">
         <p class="pi__br">${esc(p.marca)}<span class="pill">${esc(p.categoria)}</span><span class="pill">${esc(p.tamanho)}</span></p>
