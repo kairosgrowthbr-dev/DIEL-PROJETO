@@ -23,7 +23,8 @@ const valor = (n) => n.toFixed(2).replace('.', ',');
 const preco = (p, cls) => {
   const de = Number(p.precoDe) > p.preco ? Number(p.precoDe) : 0;
   const off = de ? Math.round((1 - p.preco / de) * 100) : 0;
-  return `<p class="${cls}${de ? ' promo' : ''}">${de ? `<s>R$ ${valor(de)}</s><em>-${off}%</em>` : ''}<span><small>R$</small>${valor(p.preco)}</span></p>`;
+  const pz = !de && dados.promo ? `<i class="pz">${esc(dados.promo.rotulo || dados.promo.titulo)}</i>` : '';
+  return `<p class="${cls}${de ? ' promo' : ''}">${pz}${de ? `<s>R$ ${valor(de)}</s><em>-${off}%</em>` : ''}<span><small>R$</small>${valor(p.preco)}</span></p>`;
 };
 const foto = (id) => { const f = fotos.find((n) => n.startsWith(id + '.')); return f ? '/produtos/' + encodeURIComponent(f) : null; };
 
@@ -136,7 +137,7 @@ function card(p) {
   const busca = [p.nome, p.marca, p.categoria, p.info, p.sabores, p.detalhe?.objetivo].join(' ');
   return `<a class="card rv" href="/produto/${p.slug}/" data-cat="${p.cat}" data-preco="${p.preco}" data-nome="${esc(p.nome)}" data-busca="${esc(busca)}">
   <div class="card__in">
-    <div class="card__img">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" loading="lazy" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}</div>
+    <div class="card__img">${dados.promo ? `<span class="card__off">${ic.raio}Oferta</span>` : ''}${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" loading="lazy" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}</div>
     <div class="card__tx">
       <p class="card__br">${esc(p.marca)}<em>${esc(p.tamanho)}</em></p>
       <h3 class="card__nm">${esc(p.nome)}</h3>
@@ -226,6 +227,7 @@ ${faixa()}
 <section class="intro"><div class="wrap intro__g">
   <div class="intro__tx">
     <p class="eyebrow rv">${esc(LOJA)} · Suplementos</p>
+    ${dados.promo ? `<p class="promo-pill rv">${ic.raio}${esc(dados.promo.titulo)}: ${esc((dados.promo.texto || '').toLowerCase())}</p>` : ''}
     <h1 class="h3d rv"><em>Força</em> para o seu treino.<br><span><em class="vinho">Resultado</em> na sua rotina.</span></h1>
     <p class="lead rv">Whey, creatina, pré-treino, vitaminas e acessórios das marcas que você já confia. Tudo num só lugar, com tabela nutricional e modo de uso de cada produto.</p>
     <div class="cta rv"><a class="btn" href="/produtos/">Conhecer os produtos ${ic.seta}</a><a class="btn btn--ghost" href="#categorias">Ver categorias</a></div>
@@ -375,6 +377,7 @@ ${topo('')}
         <h1 class="h3d h3d--md">${esc(p.nome)}</h1>
         ${d.resumo ? `<p class="pi__lead">${esc(d.resumo)}</p>` : ''}
         ${preco(p, 'pi__price')}
+        ${dados.promo ? `<p class="pi__promo">${ic.raio}<span><b>${esc(dados.promo.titulo)}</b>${esc(dados.promo.texto || '')}</span></p>` : ''}
         ${d.objetivo ? `<div class="pi__goal">${ic.alvo}<div><small>Objetivo</small><b>${esc(d.objetivo)}</b></div></div>` : ''}
         ${sabores.length ? `<div class="opt"><span>Sabor</span><div class="opt__l">${sabores.map((s) => `<button type="button" class="fl">${esc(s.charAt(0).toUpperCase() + s.slice(1))}</button>`).join('')}</div></div>` : ''}
         <div class="buy">

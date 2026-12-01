@@ -9,11 +9,17 @@
     "foto": "/assets/diel.png"
   },
   "faixa": [
+    "Oferta de inauguração",
     "Nova loja em Gramado e Canela",
     "Tele-entrega",
     "Peça pelo WhatsApp",
     "Novidades em breve"
   ],
+  "promo": {
+    "titulo": "Oferta de inauguração",
+    "rotulo": "Preço de inauguração",
+    "texto": "Preços especiais de abertura da loja"
+  },
   "categorias": [
     "Whey protein",
     "Hipercalórico",
