@@ -121,30 +121,41 @@
   }
 
   /* ---------- inclinação 3D ---------- */
-  function tilt(el, alvo, max) {
+  // Movimento suave: o alvo segue o cursor com amortecimento (sem saltos), a área medida
+  // não muda quando o card gira e sair/entrar rápido pela borda não faz o card "trocar de lado".
+  function tilt(el, alvo, max, baseX) {
     if (reduz || toque || !el || !alvo) return;
-    var raf = 0;
+    baseX = baseX || 0;
+    var cx = 0, cy = 0, tx = 0, ty = 0, rodando = false, dentro = false, saida = 0, rect = null;
+    function medir() { rect = el.getBoundingClientRect(); }
+    function passo() {
+      cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+      alvo.style.setProperty('--rx', (baseX + cx).toFixed(2) + 'deg');
+      alvo.style.setProperty('--ry', cy.toFixed(2) + 'deg');
+      if (dentro || Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) requestAnimationFrame(passo);
+      else { rodando = false; el.classList.remove('is-tilt'); if (!baseX) { alvo.style.removeProperty('--rx'); alvo.style.removeProperty('--ry'); } }
+    }
+    function liga() { if (!rodando) { rodando = true; el.classList.add('is-tilt'); requestAnimationFrame(passo); } }
+    el.addEventListener('pointerenter', function () { clearTimeout(saida); dentro = true; medir(); liga(); });
     el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        el.classList.add('is-tilt');
-        alvo.style.setProperty('--ry', ((x - .5) * max * 2).toFixed(2) + 'deg');
-        alvo.style.setProperty('--rx', ((.5 - y) * max * 2).toFixed(2) + 'deg');
-        alvo.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-        alvo.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-      });
+      if (!rect) medir();
+      var x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      var y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+      tx = (.5 - y) * max * 2; ty = (x - .5) * max * 2;
+      alvo.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      alvo.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      dentro = true; liga();
     });
     el.addEventListener('pointerleave', function () {
-      cancelAnimationFrame(raf); el.classList.remove('is-tilt');
-      alvo.style.removeProperty('--rx'); alvo.style.removeProperty('--ry');
+      clearTimeout(saida);
+      saida = setTimeout(function () { dentro = false; tx = 0; ty = 0; rect = null; liga(); }, 140);
     });
+    window.addEventListener('scroll', function () { rect = null; }, { passive: true });
   }
-  $$('.card').forEach(function (c) { tilt(c, $('.card__in', c), 9); });
-  $$('.tile').forEach(function (c) { tilt(c, $('.tile__in', c), 7); });
-  var stb = $('.stage__box'); if (stb) tilt(stb, $('.stage__c', stb), 16);
-  var rw = $('.ring-wrap'); if (rw) tilt(rw, $('.ring', rw), 12);
+  $$('.card').forEach(function (c) { tilt(c, $('.card__in', c), 8); });
+  $$('.tile').forEach(function (c) { tilt(c, $('.tile__in', c), 6); });
+  var stb = $('.stage'); if (stb) tilt(stb, $('.stage__c', stb), 11);
+  var rw = $('.ring-wrap'); if (rw) tilt(rw, $('.ring', rw), 6, -8);
 
   /* ---------- revelar ao rolar ---------- */
   function revela(lista) {
@@ -311,10 +322,10 @@
     var hora = function () { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); };
     var escH = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var linkZap = function (txt) { return 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent(txt); };
-    var P = D.produto, car = le(), totCar = car.reduce(function (s, it) { return s + it.qtd * it.preco; }, 0), nCar = car.reduce(function (s, it) { return s + it.qtd; }, 0);
+    var PZ = D.produto, car = le(), totCar = car.reduce(function (s, it) { return s + it.qtd * it.preco; }, 0), nCar = car.reduce(function (s, it) { return s + it.qtd; }, 0);
     var h = new Date().getHours(), saud = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
 
-    var gancho = P ? 'Curtiu o ' + P.nome + '? Posso te ajudar 👊'
+    var gancho = PZ ? 'Curtiu o ' + PZ.nome + '? Posso te ajudar 👊'
       : nCar ? 'Vi que tem ' + nCar + (nCar > 1 ? ' itens' : ' item') + ' no seu carrinho. Fecho com você?'
       : D.pagina === 'produtos' ? 'Precisa de ajuda pra escolher? Me chama!' : saud + '! Bora montar seu stack? 💪';
     $('span', peek).textContent = gancho;
@@ -359,12 +370,12 @@
       if (iniciou) return; iniciou = true;
       var abre = ['Olá! Aqui é o <strong>' + escH(nome) + '</strong>, da <strong>' + escH(D.loja) + '</strong> 🐉'];
       var ops;
-      if (P) {
-        abre.push('Vi que você está olhando o <strong>' + escH(P.nome) + '</strong> da ' + escH(P.marca) + ':' +
-          '<a class="prod" href="#" onclick="return false"><img src="' + P.img + '" alt=""><span><b>' + escH(P.nome) + ' ' + escH(P.tamanho || '') + '</b><br>R$ ' + P.preco.toFixed(2).replace('.', ',') + '</span></a>');
+      if (PZ) {
+        abre.push('Vi que você está olhando o <strong>' + escH(PZ.nome) + '</strong> da ' + escH(PZ.marca) + ':' +
+          '<a class="prod" href="#" onclick="return false"><img src="' + PZ.img + '" alt=""><span><b>' + escH(PZ.nome) + ' ' + escH(PZ.tamanho || '') + '</b><br>R$ ' + PZ.preco.toFixed(2).replace('.', ',') + '</span></a>');
         abre.push('Quer que eu separe um pra você? Também tiro qualquer dúvida sobre sabor, uso ou resultado.');
-        ops = [{ t: 'Quero comprar esse', msg: 'Olá ' + nome + '! Quero comprar o ' + P.marca + ' ' + P.nome + ' ' + (P.tamanho || '') + ' (R$ ' + P.preco.toFixed(2).replace('.', ',') + ').' },
-          { t: 'Tenho uma dúvida', msg: 'Olá ' + nome + '! Tenho uma dúvida sobre o ' + P.marca + ' ' + P.nome + '.' }];
+        ops = [{ t: 'Quero comprar esse', msg: 'Olá ' + nome + '! Quero comprar o ' + PZ.marca + ' ' + PZ.nome + ' ' + (PZ.tamanho || '') + ' (R$ ' + PZ.preco.toFixed(2).replace('.', ',') + ').' },
+          { t: 'Tenho uma dúvida', msg: 'Olá ' + nome + '! Tenho uma dúvida sobre o ' + PZ.marca + ' ' + PZ.nome + '.' }];
       } else if (nCar) {
         abre.push('Vi que você já separou <strong>' + nCar + (nCar > 1 ? ' itens' : ' item') + '</strong> no carrinho (R$ ' + totCar.toFixed(2).replace('.', ',') + '). Fecho seu pedido agora mesmo!');
         ops = [{ t: 'Fechar meu pedido', msg: 'Olá ' + nome + '! Quero fechar este pedido:\n' + car.map(function (it) { return '• ' + it.qtd + 'x ' + it.marca + ' ' + it.nome + (it.sabor ? ' (' + it.sabor + ')' : ''); }).join('\n') + '\nTotal: R$ ' + totCar.toFixed(2).replace('.', ',') },
@@ -396,7 +407,7 @@
     setTimeout(function () {
       if (aberto) return; badge.classList.add('on');
       if (!visto) { peek.classList.add('on'); try { sessionStorage.setItem('wz-visto', '1'); } catch (e) {} setTimeout(function () { peek.classList.remove('on'); }, 9000); }
-    }, P ? 4500 : 6000);
+    }, PZ ? 4500 : 6000);
   }
 
   /* ---------- bento "por que": luz no cursor, números contando, abas de objetivo ---------- */

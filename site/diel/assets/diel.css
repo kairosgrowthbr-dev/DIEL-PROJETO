@@ -863,3 +863,8 @@ main{overflow-x:clip}
 .rel{overflow-x:clip}
 .help{max-width:100%}
 @media(max-width:600px){.help__tx{min-width:0;flex-basis:100%}}
+
+/* inclinação suave: o JS amortece, então o transform não leva transição durante o movimento */
+.card.is-tilt .card__in,.tile.is-tilt .tile__in{transition:border-color .3s,box-shadow .4s}
+.stage.is-tilt .stage__c,.stage__box.is-tilt .stage__c{transition:none}
+.ring-wrap:hover .ring{animation-play-state:running}
