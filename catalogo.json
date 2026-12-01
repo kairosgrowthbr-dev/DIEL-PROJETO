@@ -3,7 +3,11 @@
   "titulo": "Suplementos",
   "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
   "whatsapp": "+55 54 98101-1660",
-  "atendente": { "nome": "Diel", "cargo": "CEO", "foto": "/assets/diel.png" },
+  "atendente": {
+    "nome": "Diel",
+    "cargo": "CEO",
+    "foto": "/assets/diel.png"
+  },
   "faixa": [
     "Nova loja em Gramado e Canela",
     "Tele-entrega",
@@ -32,13 +36,53 @@
       "detalhe": {
         "resumo": "Proteína concentrada do soro do leite, de rápida absorção, para quem treina e quer bater a meta de proteína do dia sem complicação.",
         "objetivo": "Ganho de massa muscular e recuperação pós-treino",
-        "beneficios": ["20g de proteína por dose", "Fonte de aminoácidos essenciais e BCAAs", "Dissolve fácil na água ou no leite", "Sabores de sobremesa, sem enjoar"],
+        "beneficios": [
+          "Marca entre as mais conhecidas do país, com qualidade constante",
+          "Sabores de cafeteria e sobremesa que fogem do básico",
+          "Ajuda a recuperar mais rápido entre um treino e outro",
+          "Um shake resolve um lanche inteiro em segundos"
+        ],
         "modoUso": "Misture 1 dose (30g) em 200 ml de água ou leite. Consuma logo após o treino ou entre as refeições.",
         "porcao": "30g (1 dosador)",
-        "tabela": [["Valor energético", "120 kcal", "6%"], ["Carboidratos", "4,1g", "1%"], ["Proteínas", "20g", "40%"], ["Gorduras totais", "2,2g", "3%"], ["Gorduras saturadas", "1,3g", "7%"], ["Sódio", "65mg", "3%"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "120 kcal",
+            "6%"
+          ],
+          [
+            "Carboidratos",
+            "4,1g",
+            "1%"
+          ],
+          [
+            "Proteínas",
+            "20g",
+            "40%"
+          ],
+          [
+            "Gorduras totais",
+            "2,2g",
+            "3%"
+          ],
+          [
+            "Gorduras saturadas",
+            "1,3g",
+            "7%"
+          ],
+          [
+            "Sódio",
+            "65mg",
+            "3%"
+          ]
+        ],
         "composicao": "Proteína concentrada do soro do leite, cacau ou aromatizantes conforme o sabor, espessante e edulcorante.",
-        "avisos": "Contém leite e derivados. Pode conter soja. Contém glúten conforme o sabor."
-      }
+        "avisos": "Contém leite e derivados. Pode conter soja. Contém glúten conforme o sabor.",
+        "descricao": "O 100% Whey da Max Titanium é um dos wheys mais conhecidos do Brasil. Feito com proteína concentrada do soro do leite, entrega aminoácidos de alto valor biológico, que o corpo usa para reconstruir as fibras musculares depois do treino.",
+        "paraQuem": "Quem treina e não consegue bater a proteína do dia só com comida.",
+        "combinaCom": "Creatina, para somar força ao ganho de massa."
+      },
+      "precoDe": null
     },
     {
       "id": "02-hit-protein",
@@ -52,13 +96,53 @@
       "detalhe": {
         "resumo": "Blend proteico com ótimo custo-benefício e muitas opções de sabor, ideal para o shake do dia a dia.",
         "objetivo": "Complementar a proteína da dieta e ajudar na recuperação",
-        "beneficios": ["20g de proteína por dose", "5 sabores para variar", "Textura cremosa", "Ótimo custo por dose"],
+        "beneficios": [
+          "Um dos melhores custos por dose da categoria",
+          "Variedade de sabores para nunca enjoar",
+          "Blend com proteínas de absorção rápida e gradual",
+          "Fica cremoso até batido só com água"
+        ],
         "modoUso": "Misture 1 dose (30g) em 200 ml de água ou leite gelado. Tome após o treino ou no lanche.",
         "porcao": "30g (1 dosador)",
-        "tabela": [["Valor energético", "118 kcal", "6%"], ["Carboidratos", "5g", "2%"], ["Proteínas", "20g", "40%"], ["Gorduras totais", "1,9g", "3%"], ["Gorduras saturadas", "1,0g", "5%"], ["Sódio", "90mg", "5%"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "118 kcal",
+            "6%"
+          ],
+          [
+            "Carboidratos",
+            "5g",
+            "2%"
+          ],
+          [
+            "Proteínas",
+            "20g",
+            "40%"
+          ],
+          [
+            "Gorduras totais",
+            "1,9g",
+            "3%"
+          ],
+          [
+            "Gorduras saturadas",
+            "1,0g",
+            "5%"
+          ],
+          [
+            "Sódio",
+            "90mg",
+            "5%"
+          ]
+        ],
         "composicao": "Blend de proteínas do leite, aromatizantes conforme o sabor, espessante e edulcorante.",
-        "avisos": "Contém leite e derivados. Pode conter soja e glúten."
-      }
+        "avisos": "Contém leite e derivados. Pode conter soja e glúten.",
+        "descricao": "O Hit Protein é um blend de proteínas do leite pensado para o dia a dia: rende bem, dissolve rápido e tem opções do chocolate ao beijinho.",
+        "paraQuem": "Quem quer um whey para tomar todo dia sem pesar no bolso.",
+        "combinaCom": "Creatina, misturada no mesmo shake."
+      },
+      "precoDe": null
     },
     {
       "id": "03-whey-hd-blackskull",
@@ -72,13 +156,53 @@
       "detalhe": {
         "resumo": "Whey de alta pureza com 21g de proteína por dose e pouca gordura, para quem leva a dieta a sério.",
         "objetivo": "Hipertrofia e definição com dieta controlada",
-        "beneficios": ["21g de proteína por dose", "Baixo teor de carboidratos e gorduras", "Rápida digestão", "Ideal no pós-treino"],
+        "beneficios": [
+          "Mais proteína e menos carboidrato por dose",
+          "Inclui whey isolado, de alta pureza",
+          "Leve no estômago, fácil de digerir",
+          "Encaixa sem esforço em dietas de cutting"
+        ],
         "modoUso": "Misture 1 dose (30g) em 200 ml de água. Consuma após o treino ou conforme orientação profissional.",
         "porcao": "30g (1 dosador)",
-        "tabela": [["Valor energético", "115 kcal", "6%"], ["Carboidratos", "3g", "1%"], ["Proteínas", "21g", "42%"], ["Gorduras totais", "2g", "3%"], ["Gorduras saturadas", "1,2g", "6%"], ["Sódio", "70mg", "4%"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "115 kcal",
+            "6%"
+          ],
+          [
+            "Carboidratos",
+            "3g",
+            "1%"
+          ],
+          [
+            "Proteínas",
+            "21g",
+            "42%"
+          ],
+          [
+            "Gorduras totais",
+            "2g",
+            "3%"
+          ],
+          [
+            "Gorduras saturadas",
+            "1,2g",
+            "6%"
+          ],
+          [
+            "Sódio",
+            "70mg",
+            "4%"
+          ]
+        ],
         "composicao": "Proteína concentrada e isolada do soro do leite, aromatizantes conforme o sabor e edulcorante.",
-        "avisos": "Contém leite e derivados. Não contém glúten."
-      }
+        "avisos": "Contém leite e derivados. Não contém glúten.",
+        "descricao": "O Whey HD combina proteína concentrada e isolada do soro do leite. O resultado é uma fórmula mais limpa, com pouca gordura e pouco carboidrato em cada dose.",
+        "paraQuem": "Quem está em dieta controlada e conta cada grama de macro.",
+        "combinaCom": "Thermo Flame, na fase de definição."
+      },
+      "precoDe": null
     },
     {
       "id": "04-mass-titanium",
@@ -92,13 +216,48 @@
       "detalhe": {
         "resumo": "Hipercalórico com alta carga de carboidratos e proteína, para quem tem dificuldade de ganhar peso só com a comida.",
         "objetivo": "Ganho de peso e massa (bulking)",
-        "beneficios": ["Mais de 600 kcal por porção", "134g de carboidratos para energia", "17g de proteína", "Rende shakes grandes"],
+        "beneficios": [
+          "As calorias de uma refeição inteira num copo",
+          "Energia de sobra para treinos longos",
+          "Facilita manter o superávit calórico todos os dias",
+          "Rende semanas de uso"
+        ],
         "modoUso": "Misture 1 porção (160g) em 400 a 500 ml de leite ou água. Pode ser dividida em duas tomadas ao longo do dia.",
         "porcao": "160g (4 dosadores)",
-        "tabela": [["Valor energético", "610 kcal", "31%"], ["Carboidratos", "134g", "45%"], ["Proteínas", "17g", "34%"], ["Gorduras totais", "1g", "2%"], ["Sódio", "210mg", "11%"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "610 kcal",
+            "31%"
+          ],
+          [
+            "Carboidratos",
+            "134g",
+            "45%"
+          ],
+          [
+            "Proteínas",
+            "17g",
+            "34%"
+          ],
+          [
+            "Gorduras totais",
+            "1g",
+            "2%"
+          ],
+          [
+            "Sódio",
+            "210mg",
+            "11%"
+          ]
+        ],
         "composicao": "Maltodextrina, proteína concentrada do soro do leite, cacau em pó, vitaminas e minerais, aromatizante e edulcorante.",
-        "avisos": "Contém leite e derivados. Pode conter glúten e soja."
-      }
+        "avisos": "Contém leite e derivados. Pode conter glúten e soja.",
+        "descricao": "O Mass Titanium é um hipercalórico para quem tem metabolismo acelerado: concentra num shake as calorias de uma refeição grande, com carboidratos para energia e proteína para construção.",
+        "paraQuem": "Quem é magro, come pouco ou tem dificuldade de ganhar peso.",
+        "combinaCom": "Creatina, para transformar as calorias em força e volume."
+      },
+      "precoDe": null
     },
     {
       "id": "05-dark-mass",
@@ -112,13 +271,48 @@
       "detalhe": {
         "resumo": "Massa com mais proteína por porção: energia para treinos pesados e calorias extras para crescer.",
         "objetivo": "Ganho de peso com mais proteína",
-        "beneficios": ["22g de proteína por porção", "125g de carboidratos", "Cerca de 600 kcal por porção", "Sabor chocolate"],
+        "beneficios": [
+          "Mais proteína que a média dos hipercalóricos",
+          "Ganho de peso com foco em massa magra",
+          "Agrada até quem não gosta de suplemento",
+          "Substitui um lanche reforçado"
+        ],
         "modoUso": "Misture 1 porção (150g) em 400 ml de leite ou água. Tome entre as refeições ou após o treino.",
         "porcao": "150g",
-        "tabela": [["Valor energético", "600 kcal", "30%"], ["Carboidratos", "125g", "42%"], ["Proteínas", "22g", "44%"], ["Gorduras totais", "2g", "3%"], ["Sódio", "180mg", "9%"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "600 kcal",
+            "30%"
+          ],
+          [
+            "Carboidratos",
+            "125g",
+            "42%"
+          ],
+          [
+            "Proteínas",
+            "22g",
+            "44%"
+          ],
+          [
+            "Gorduras totais",
+            "2g",
+            "3%"
+          ],
+          [
+            "Sódio",
+            "180mg",
+            "9%"
+          ]
+        ],
         "composicao": "Maltodextrina, proteínas do leite, cacau em pó, aromatizante e edulcorante.",
-        "avisos": "Contém leite e derivados. Pode conter glúten."
-      }
+        "avisos": "Contém leite e derivados. Pode conter glúten.",
+        "descricao": "O Dark Mass é o hipercalórico da Dark Lab com mais proteína por porção, para quem quer subir na balança ganhando músculo, e não só gordura.",
+        "paraQuem": "Quem está em bulking e quer um ganho de peso mais limpo.",
+        "combinaCom": "Whey protein, nos dias de treino mais pesado."
+      },
+      "precoDe": null
     },
     {
       "id": "10-creatina-max",
@@ -132,13 +326,33 @@
       "detalhe": {
         "resumo": "Creatina monohidratada pura, o suplemento mais estudado para força e desempenho em treinos intensos.",
         "objetivo": "Força, potência e desempenho no treino",
-        "beneficios": ["3g de creatina por dose", "Sem sabor, mistura em qualquer bebida", "100 doses por pote", "Uso diário, treinando ou não"],
+        "beneficios": [
+          "O suplemento mais estudado do mundo esportivo",
+          "Mais força para subir a carga",
+          "Músculos mais cheios em poucas semanas",
+          "Some em qualquer bebida, sem mudar o gosto"
+        ],
         "modoUso": "Misture 3g (1 dosador) em água ou suco, todos os dias, no horário que preferir.",
         "porcao": "3g (1 dosador)",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada", "3g", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Creatina monohidratada",
+            "3g",
+            "**"
+          ]
+        ],
         "composicao": "Creatina monohidratada.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "A creatina monohidratada é o suplemento com mais estudos científicos no esporte. Ela recarrega a energia rápida do músculo, o que permite fazer mais repetições com mais carga.",
+        "paraQuem": "Qualquer pessoa que treina força, do iniciante ao avançado.",
+        "combinaCom": "Whey protein, para força e recuperação juntas."
+      },
+      "precoDe": null
     },
     {
       "id": "11-creatine-darklab",
@@ -152,13 +366,33 @@
       "detalhe": {
         "resumo": "Creatina pura com ótimo preço por dose, para usar todos os dias e manter os estoques musculares cheios.",
         "objetivo": "Mais força e volume muscular",
-        "beneficios": ["3g por dose", "Pura, sem aditivos", "100 doses por pote", "Ótimo custo-benefício"],
+        "beneficios": [
+          "Preço por dose entre os mais baixos",
+          "Fórmula pura, sem enchimento",
+          "Mais força para progredir no treino",
+          "Funciona em qualquer horário do dia"
+        ],
         "modoUso": "Misture 3g em 200 ml de água ou suco. Use diariamente.",
         "porcao": "3g",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada", "3g", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Creatina monohidratada",
+            "3g",
+            "**"
+          ]
+        ],
         "composicao": "Creatina monohidratada.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "A Pure Creatine da Dark Lab é creatina sem aditivos, com preço por dose excelente para quem leva a suplementação a sério e toma todos os dias.",
+        "paraQuem": "Quem quer creatina de uso contínuo pagando menos.",
+        "combinaCom": "Pré-treino, nos dias de treino pesado."
+      },
+      "precoDe": null
     },
     {
       "id": "12-creapure-max",
@@ -172,13 +406,33 @@
       "detalhe": {
         "resumo": "Creatina com selo Creapure®, matéria-prima alemã com padrão de pureza reconhecido mundialmente.",
         "objetivo": "Força e desempenho com máxima pureza",
-        "beneficios": ["Selo Creapure® (Alemanha)", "Alta pureza", "3g por dose", "Sem sabor"],
+        "beneficios": [
+          "Matéria-prima alemã reconhecida no mundo todo",
+          "Pureza controlada e rastreável",
+          "Os mesmos ganhos de força, com mais garantia",
+          "Escolha comum entre atletas de alto rendimento"
+        ],
         "modoUso": "Misture 3g em água ou suco, uma vez ao dia, todos os dias.",
         "porcao": "3g (1 dosador)",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada (Creapure®)", "3g", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Creatina monohidratada (Creapure®)",
+            "3g",
+            "**"
+          ]
+        ],
         "composicao": "Creatina monohidratada Creapure®.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "Esta creatina usa a matéria-prima Creapure®, fabricada na Alemanha com controle de pureza rigoroso. É a escolha de quem não abre mão de saber a origem do que toma.",
+        "paraQuem": "Quem quer o padrão mais alto de pureza em creatina.",
+        "combinaCom": "Whey HD, para uma rotina premium."
+      },
+      "precoDe": null
     },
     {
       "id": "13-creatine-beta-darklab",
@@ -192,13 +446,38 @@
       "detalhe": {
         "resumo": "Dois ativos em um: creatina para força e beta-alanina para aguentar mais repetições.",
         "objetivo": "Força e resistência muscular",
-        "beneficios": ["Creatina + beta-alanina juntas", "Mais repetições até a falha", "Uso diário", "Pode dar formigamento leve (normal da beta-alanina)"],
+        "beneficios": [
+          "Dois suplementos num pote só",
+          "Mais repetições antes da falha",
+          "Feito para treinos de alta intensidade",
+          "Sai mais barato que comprar separado"
+        ],
         "modoUso": "Misture 1 porção (6g) em 200 ml de água, de preferência antes do treino.",
         "porcao": "6g",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada", "3g", "**"], ["Beta-alanina", "3g", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Creatina monohidratada",
+            "3g",
+            "**"
+          ],
+          [
+            "Beta-alanina",
+            "3g",
+            "**"
+          ]
+        ],
         "composicao": "Creatina monohidratada e beta-alanina.",
-        "avisos": "Não contém glúten. A beta-alanina pode causar formigamento passageiro."
-      }
+        "avisos": "Não contém glúten. A beta-alanina pode causar formigamento passageiro.",
+        "descricao": "Uma fórmula dois em um: a creatina dá força para as séries pesadas e a beta-alanina ajuda a segurar a queimação muscular, para você ir mais longe em cada série.",
+        "paraQuem": "Quem faz treinos intensos, com muitas séries e pouco descanso.",
+        "combinaCom": "Whey protein, no pós-treino."
+      },
+      "precoDe": null
     },
     {
       "id": "08-crack-demons",
@@ -212,13 +491,38 @@
       "detalhe": {
         "resumo": "Pré-treino de alta potência para quem já está acostumado com cafeína e quer foco e energia no máximo.",
         "objetivo": "Energia, foco e intensidade no treino",
-        "beneficios": ["400mg de cafeína por dose", "Foco mental", "Mais disposição para treinos pesados", "Para usuários experientes"],
+        "beneficios": [
+          "Energia intensa do aquecimento à última série",
+          "Foco para treinar sem distração",
+          "Marca famosa pelos pré-treinos fortes",
+          "Perfeito para os dias de treino mais pesado"
+        ],
         "modoUso": "Misture 1 dose em 200 ml de água gelada e tome 20 a 30 minutos antes do treino. Comece com meia dose para avaliar a tolerância.",
         "porcao": "10g (1 dosador)",
-        "tabela": [["Valor energético", "24 kcal", "1%"], ["Carboidratos", "6g", "2%"], ["Cafeína", "400mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "24 kcal",
+            "1%"
+          ],
+          [
+            "Carboidratos",
+            "6g",
+            "2%"
+          ],
+          [
+            "Cafeína",
+            "400mg",
+            "**"
+          ]
+        ],
         "composicao": "Cafeína, aminoácidos, aromatizante e edulcorante.",
-        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes, crianças e pessoas sensíveis à cafeína. Não ultrapasse a dose diária."
-      }
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes, crianças e pessoas sensíveis à cafeína. Não ultrapasse a dose diária.",
+        "descricao": "O Crack, da Demons Lab, é um pré-treino potente, com dose alta de cafeína. É feito para quem já tem tolerância e quer foco total e energia lá em cima.",
+        "paraQuem": "Usuários experientes de pré-treino, acostumados com cafeína.",
+        "combinaCom": "Creatina, para somar energia e força."
+      },
+      "precoDe": null
     },
     {
       "id": "09-horus-max",
@@ -232,13 +536,38 @@
       "detalhe": {
         "resumo": "Pré-treino equilibrado, com cafeína moderada: energia e foco sem exagero, bom para quem está começando.",
         "objetivo": "Disposição e foco no treino",
-        "beneficios": ["150mg de cafeína por dose", "Bom para iniciantes", "Sabor limão refrescante", "Energia sem excesso"],
+        "beneficios": [
+          "Energia na medida, sem exagero",
+          "Ótimo primeiro pré-treino",
+          "Sabor leve e refrescante",
+          "Ajuda a vencer o cansaço depois do trabalho"
+        ],
         "modoUso": "Misture 1 dose em 200 ml de água e tome 30 minutos antes do treino.",
         "porcao": "10g (1 dosador)",
-        "tabela": [["Valor energético", "30 kcal", "2%"], ["Carboidratos", "7g", "2%"], ["Cafeína", "150mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "30 kcal",
+            "2%"
+          ],
+          [
+            "Carboidratos",
+            "7g",
+            "2%"
+          ],
+          [
+            "Cafeína",
+            "150mg",
+            "**"
+          ]
+        ],
         "composicao": "Cafeína, aminoácidos, vitaminas, aromatizante e edulcorante.",
-        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes e crianças."
-      }
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes e crianças.",
+        "descricao": "O Hórus é um pré-treino de dose moderada. Bom para quem está começando ou não quer exagerar na cafeína, mas quer sentir mais disposição no treino.",
+        "paraQuem": "Iniciantes ou quem é sensível a estimulantes fortes.",
+        "combinaCom": "Creatina, para evoluir de carga."
+      },
+      "precoDe": null
     },
     {
       "id": "06-thermo-flame",
@@ -252,13 +581,33 @@
       "detalhe": {
         "resumo": "Termogênico em cápsulas, prático de levar, para dar energia e apoiar a rotina de definição.",
         "objetivo": "Energia e apoio na fase de definição",
-        "beneficios": ["360mg de cafeína por dose", "Cápsulas práticas", "Mais disposição no dia", "Combina com dieta e treino"],
+        "beneficios": [
+          "Mais disposição para treinar mesmo em dieta",
+          "Nada de preparo: é só tomar",
+          "Preço que dá para manter o ciclo inteiro",
+          "Clássico da Black Skull para definição"
+        ],
         "modoUso": "Tome 2 cápsulas ao dia, de preferência pela manhã ou antes do treino. Evite à noite.",
         "porcao": "2 cápsulas",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Cafeína", "360mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Cafeína",
+            "360mg",
+            "**"
+          ]
+        ],
         "composicao": "Cafeína anidra e extratos vegetais.",
-        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes, crianças e pessoas com hipertensão."
-      }
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes, crianças e pessoas com hipertensão.",
+        "descricao": "O Thermo Flame é um termogênico que combina cafeína e extratos vegetais. Dá energia para treinar e é companheiro clássico de quem está secando.",
+        "paraQuem": "Quem está em fase de definição e quer mais disposição no dia.",
+        "combinaCom": "Whey HD, para preservar a massa magra na dieta."
+      },
+      "precoDe": null
     },
     {
       "id": "07-cafeina-oficialfarma",
@@ -272,13 +621,33 @@
       "detalhe": {
         "resumo": "Cafeína pura em cápsulas: dose controlada de energia e foco, sem açúcar e sem sabor.",
         "objetivo": "Energia e foco",
-        "beneficios": ["200mg por cápsula", "120 cápsulas por pote", "Sem açúcar", "Dose fácil de ajustar"],
+        "beneficios": [
+          "Dose exata, sempre igual",
+          "Zero açúcar e zero calorias",
+          "Mais foco para treinar ou trabalhar",
+          "Rende muitos dias por pote"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, 30 minutos antes do treino ou pela manhã.",
         "porcao": "1 cápsula",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Cafeína anidra", "200mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Cafeína anidra",
+            "200mg",
+            "**"
+          ]
+        ],
         "composicao": "Cafeína anidra.",
-        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes e crianças."
-      }
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes e crianças.",
+        "descricao": "Cafeína anidra pura, sem açúcar e sem sabor. Você controla exatamente quanto está tomando, sem os ingredientes extras de um pré-treino.",
+        "paraQuem": "Quem quer energia simples e precisa, sem misturas.",
+        "combinaCom": "Creatina, como um pré-treino montado por você."
+      },
+      "precoDe": null
     },
     {
       "id": "19-glutamina-max",
@@ -292,13 +661,33 @@
       "detalhe": {
         "resumo": "Glutamina pura em pó, o aminoácido mais presente nos músculos, para apoiar a recuperação na rotina de treinos.",
         "objetivo": "Recuperação e rotina de treinos intensos",
-        "beneficios": ["5g por dose", "Sem sabor", "30 doses por pote", "Mistura fácil"],
+        "beneficios": [
+          "Aminoácido presente em grande quantidade no músculo",
+          "Apoio para a rotina de recuperação",
+          "Vai no shake sem mudar o gosto",
+          "Dose fácil de ajustar"
+        ],
         "modoUso": "Misture 5g em água ou no seu shake, após o treino ou antes de dormir.",
         "porcao": "5g",
-        "tabela": [["Valor energético", "20 kcal", "1%"], ["L-glutamina", "5g", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "20 kcal",
+            "1%"
+          ],
+          [
+            "L-glutamina",
+            "5g",
+            "**"
+          ]
+        ],
         "composicao": "L-glutamina.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "A glutamina é o aminoácido mais abundante nos músculos e é muito usada por quem treina pesado com frequência, como parte da rotina de recuperação.",
+        "paraQuem": "Quem treina quase todo dia e sente o corpo cansado.",
+        "combinaCom": "Whey protein, no shake pós-treino."
+      },
+      "precoDe": null
     },
     {
       "id": "20-glutamina-oficialfarma",
@@ -312,13 +701,33 @@
       "detalhe": {
         "resumo": "Glutamina em cápsulas, para quem prefere praticidade em vez de pó.",
         "objetivo": "Recuperação muscular com praticidade",
-        "beneficios": ["500mg por cápsula", "120 cápsulas", "Fácil de levar", "Sem sabor"],
+        "beneficios": [
+          "Nada de medir ou misturar",
+          "Cabe na bolsa ou na mochila",
+          "Mesma substância da versão em pó",
+          "Fácil de manter todos os dias"
+        ],
         "modoUso": "Tome 2 cápsulas ao dia, com água.",
         "porcao": "2 cápsulas",
-        "tabela": [["Valor energético", "4 kcal", "0%"], ["L-glutamina", "1000mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "4 kcal",
+            "0%"
+          ],
+          [
+            "L-glutamina",
+            "1000mg",
+            "**"
+          ]
+        ],
         "composicao": "L-glutamina, cápsula de gelatina.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "A mesma L-glutamina, para quem não quer medir pó e prefere tomar com um copo d’água, em casa ou no trabalho.",
+        "paraQuem": "Quem tem rotina corrida e quer praticidade.",
+        "combinaCom": "Multivitamínico, para uma rotina completa."
+      },
+      "precoDe": null
     },
     {
       "id": "14-colageno-darklab",
@@ -332,13 +741,38 @@
       "detalhe": {
         "resumo": "Colágeno hidrolisado em cápsulas, para incluir na rotina de cuidado com articulações, pele e cabelo.",
         "objetivo": "Apoio a articulações, pele e cabelo",
-        "beneficios": ["Colágeno hidrolisado", "120 cápsulas", "Uso diário", "Sem sabor"],
+        "beneficios": [
+          "A proteína que sustenta pele e tendões",
+          "Versão hidrolisada, de melhor aproveitamento",
+          "Aliado de quem faz treinos de impacto",
+          "Rotina simples, sem preparo"
+        ],
         "modoUso": "Tome 2 cápsulas ao dia, com água.",
         "porcao": "2 cápsulas",
-        "tabela": [["Valor energético", "4 kcal", "0%"], ["Proteínas", "1g", "2%"], ["Colágeno hidrolisado", "1000mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "4 kcal",
+            "0%"
+          ],
+          [
+            "Proteínas",
+            "1g",
+            "2%"
+          ],
+          [
+            "Colágeno hidrolisado",
+            "1000mg",
+            "**"
+          ]
+        ],
         "composicao": "Colágeno hidrolisado, cápsula de gelatina.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "O colágeno é a proteína que forma a estrutura da pele, dos tendões e das articulações. O hidrolisado vem quebrado em partes menores, mais fáceis de aproveitar.",
+        "paraQuem": "Quem treina e quer cuidar das articulações, da pele e do cabelo.",
+        "combinaCom": "Vitamina C, que auxilia na formação do colágeno."
+      },
+      "precoDe": null
     },
     {
       "id": "21-omega3-oficialfarma",
@@ -352,13 +786,43 @@
       "detalhe": {
         "resumo": "Óleo de peixe rico em EPA e DHA, gorduras boas que a alimentação do dia a dia costuma deixar faltar.",
         "objetivo": "Saúde do coração e bem-estar geral",
-        "beneficios": ["Fonte de EPA e DHA", "Cápsulas softgel", "Uso diário", "Complementa a dieta"],
+        "beneficios": [
+          "Completa o que falta na dieta do dia a dia",
+          "Gorduras boas que o corpo não produz sozinho",
+          "Softgel fácil de engolir",
+          "Base de saúde para quem treina ou não"
+        ],
         "modoUso": "Tome 2 cápsulas ao dia, junto com uma refeição.",
         "porcao": "2 cápsulas",
-        "tabela": [["Valor energético", "18 kcal", "1%"], ["Gorduras totais", "2g", "3%"], ["EPA", "360mg", "**"], ["DHA", "240mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "18 kcal",
+            "1%"
+          ],
+          [
+            "Gorduras totais",
+            "2g",
+            "3%"
+          ],
+          [
+            "EPA",
+            "360mg",
+            "**"
+          ],
+          [
+            "DHA",
+            "240mg",
+            "**"
+          ]
+        ],
         "composicao": "Óleo de peixe, cápsula de gelatina, glicerina e água.",
-        "avisos": "Contém peixe. O consumo de ômega 3 deve vir acompanhado de uma alimentação equilibrada."
-      }
+        "avisos": "Contém peixe. O consumo de ômega 3 deve vir acompanhado de uma alimentação equilibrada.",
+        "descricao": "O ômega 3 de óleo de peixe traz EPA e DHA, gorduras boas que quase todo mundo consome pouco, porque come peixe raramente.",
+        "paraQuem": "Quem come pouco peixe e quer equilibrar a alimentação.",
+        "combinaCom": "Multivitamínico, para fechar a base da saúde."
+      },
+      "precoDe": null
     },
     {
       "id": "24-vitaminas-oficialfarma",
@@ -372,13 +836,48 @@
       "detalhe": {
         "resumo": "As vitaminas A, C, D e E mais zinco em uma cápsula por dia, para completar a dieta.",
         "objetivo": "Imunidade e bem-estar",
-        "beneficios": ["100% do VD de cada nutriente", "1 cápsula por dia", "60 dias de uso", "Prático"],
+        "beneficios": [
+          "Cinco nutrientes de uma vez",
+          "Dose completa de cada um no dia",
+          "Apoio ao sistema imune",
+          "Um hábito fácil de manter"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, com água, junto a uma refeição.",
         "porcao": "1 cápsula",
-        "tabela": [["Vitamina A", "800µg", "100%"], ["Vitamina C", "100mg", "100%"], ["Vitamina D", "15µg", "100%"], ["Vitamina E", "15mg", "100%"], ["Zinco", "11mg", "100%"]],
+        "tabela": [
+          [
+            "Vitamina A",
+            "800µg",
+            "100%"
+          ],
+          [
+            "Vitamina C",
+            "100mg",
+            "100%"
+          ],
+          [
+            "Vitamina D",
+            "15µg",
+            "100%"
+          ],
+          [
+            "Vitamina E",
+            "15mg",
+            "100%"
+          ],
+          [
+            "Zinco",
+            "11mg",
+            "100%"
+          ]
+        ],
         "composicao": "Vitaminas A, C, D e E, zinco, cápsula de gelatina.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "Quatro vitaminas e o zinco num só hábito diário. O zinco e as vitaminas C e D auxiliam no funcionamento normal do sistema imune.",
+        "paraQuem": "Quem quer uma base de vitaminas sem tomar vários potes.",
+        "combinaCom": "Colágeno, já que a vitamina C auxilia na formação do colágeno."
+      },
+      "precoDe": null
     },
     {
       "id": "22-multibody",
@@ -392,13 +891,43 @@
       "detalhe": {
         "resumo": "Multivitamínico completo para o dia a dia, com vitaminas e minerais em uma cápsula.",
         "objetivo": "Complementar vitaminas e minerais da dieta",
-        "beneficios": ["Vitaminas e minerais", "1 cápsula por dia", "Ótimo preço", "Uso diário"],
+        "beneficios": [
+          "Várias vitaminas e minerais juntos",
+          "Um dos multivitamínicos mais em conta",
+          "Ótimo para começar a suplementar",
+          "Sem complicação no dia a dia"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, junto a uma refeição.",
         "porcao": "1 cápsula",
-        "tabela": [["Vitamina C", "100mg", "100%"], ["Vitamina D", "15µg", "100%"], ["Vitamina B12", "2,4µg", "100%"], ["Zinco", "11mg", "100%"]],
+        "tabela": [
+          [
+            "Vitamina C",
+            "100mg",
+            "100%"
+          ],
+          [
+            "Vitamina D",
+            "15µg",
+            "100%"
+          ],
+          [
+            "Vitamina B12",
+            "2,4µg",
+            "100%"
+          ],
+          [
+            "Zinco",
+            "11mg",
+            "100%"
+          ]
+        ],
         "composicao": "Vitaminas e minerais, cápsula de gelatina.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "O Multi Body é um multivitamínico de preço acessível que ajuda a cobrir as vitaminas e minerais que uma rotina corrida costuma deixar faltar.",
+        "paraQuem": "Quem não consegue comer variado todos os dias.",
+        "combinaCom": "Ômega 3, para uma base completa."
+      },
+      "precoDe": null
     },
     {
       "id": "25-imune-oficialfarma",
@@ -412,13 +941,43 @@
       "detalhe": {
         "resumo": "Combinação de vitaminas e minerais ligados ao funcionamento normal do sistema imunológico.",
         "objetivo": "Imunidade",
-        "beneficios": ["Vitamina C e D", "Zinco e selênio", "1 cápsula por dia", "60 dias de uso"],
+        "beneficios": [
+          "Quatro nutrientes ligados à imunidade",
+          "Traz selênio, que muitos multis não têm",
+          "Companheiro dos dias frios da serra",
+          "Fácil de incluir no café da manhã"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, com água.",
         "porcao": "1 cápsula",
-        "tabela": [["Vitamina C", "100mg", "100%"], ["Vitamina D", "15µg", "100%"], ["Zinco", "11mg", "100%"], ["Selênio", "60µg", "100%"]],
+        "tabela": [
+          [
+            "Vitamina C",
+            "100mg",
+            "100%"
+          ],
+          [
+            "Vitamina D",
+            "15µg",
+            "100%"
+          ],
+          [
+            "Zinco",
+            "11mg",
+            "100%"
+          ],
+          [
+            "Selênio",
+            "60µg",
+            "100%"
+          ]
+        ],
         "composicao": "Vitamina C, vitamina D, zinco, selênio, cápsula de gelatina.",
-        "avisos": "Não contém glúten."
-      }
+        "avisos": "Não contém glúten.",
+        "descricao": "O Imune Of junta vitamina C, vitamina D, zinco e selênio, nutrientes que auxiliam no funcionamento normal do sistema imune.",
+        "paraQuem": "Quem quer reforçar a rotina de cuidados nas trocas de estação.",
+        "combinaCom": "Ômega 3, para completar a base de saúde."
+      },
+      "precoDe": null
     },
     {
       "id": "15-tribullus-oficialfarma",
@@ -432,13 +991,33 @@
       "detalhe": {
         "resumo": "Extrato da planta Tribulus terrestris em cápsulas, tradicionalmente usado na rotina de quem treina.",
         "objetivo": "Rotina de treino e disposição",
-        "beneficios": ["500mg de extrato por cápsula", "60 cápsulas", "Origem vegetal", "Uso diário"],
+        "beneficios": [
+          "Séculos de tradição em diferentes culturas",
+          "Escolha natural para a rotina de treino",
+          "Extrato concentrado, não só a planta moída",
+          "Combina com qualquer fase do treino"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, com água.",
         "porcao": "1 cápsula",
-        "tabela": [["Valor energético", "0 kcal", "0%"], ["Extrato de Tribulus terrestris", "500mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "0 kcal",
+            "0%"
+          ],
+          [
+            "Extrato de Tribulus terrestris",
+            "500mg",
+            "**"
+          ]
+        ],
         "composicao": "Extrato seco de Tribulus terrestris, cápsula de gelatina.",
-        "avisos": "Não recomendado para gestantes, lactantes e crianças."
-      }
+        "avisos": "Não recomendado para gestantes, lactantes e crianças.",
+        "descricao": "O Tribulus terrestris é uma planta usada há séculos na medicina tradicional de vários povos e que virou presença comum na rotina de quem treina.",
+        "paraQuem": "Homens que treinam e preferem suplementos naturais.",
+        "combinaCom": "Maca peruana, outro clássico das plantas."
+      },
+      "precoDe": null
     },
     {
       "id": "16-maca-oficialfarma",
@@ -452,13 +1031,33 @@
       "detalhe": {
         "resumo": "Raiz de maca peruana em cápsulas, tradicionalmente consumida para disposição no dia a dia.",
         "objetivo": "Disposição e energia",
-        "beneficios": ["500mg por cápsula", "60 cápsulas", "Origem vegetal", "Prático"],
+        "beneficios": [
+          "Raiz andina com séculos de tradição",
+          "Disposição natural, sem cafeína",
+          "Alimento de povos que vivem nas alturas",
+          "Começa bem o dia, junto com o café da manhã"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, pela manhã.",
         "porcao": "1 cápsula",
-        "tabela": [["Valor energético", "2 kcal", "0%"], ["Maca peruana (Lepidium meyenii)", "500mg", "**"]],
+        "tabela": [
+          [
+            "Valor energético",
+            "2 kcal",
+            "0%"
+          ],
+          [
+            "Maca peruana (Lepidium meyenii)",
+            "500mg",
+            "**"
+          ]
+        ],
         "composicao": "Maca peruana em pó, cápsula de gelatina.",
-        "avisos": "Não recomendado para gestantes, lactantes e crianças."
-      }
+        "avisos": "Não recomendado para gestantes, lactantes e crianças.",
+        "descricao": "A maca é uma raiz que cresce nos Andes, a mais de 4 mil metros de altitude, e é consumida há séculos pelos povos da região como alimento de força e disposição.",
+        "paraQuem": "Quem busca mais disposição no dia com um suplemento natural.",
+        "combinaCom": "Tribulus, para uma rotina natural completa."
+      },
+      "precoDe": null
     },
     {
       "id": "17-testo-black-oficialfarma",
@@ -472,13 +1071,43 @@
       "detalhe": {
         "resumo": "Composto com minerais e extrato vegetal, pensado para a rotina de homens que treinam.",
         "objetivo": "Rotina de treino e disposição masculina",
-        "beneficios": ["Zinco e magnésio", "Vitamina B6", "Extrato de Tribulus", "2 cápsulas por dia"],
+        "beneficios": [
+          "Minerais, vitamina e planta num só composto",
+          "O magnésio auxilia no funcionamento muscular",
+          "Tradição do Tribulus somada aos minerais",
+          "Sai mais em conta que comprar tudo separado"
+        ],
         "modoUso": "Tome 2 cápsulas ao dia, com água.",
         "porcao": "2 cápsulas",
-        "tabela": [["Zinco", "11mg", "100%"], ["Magnésio", "210mg", "50%"], ["Vitamina B6", "1,3mg", "100%"], ["Extrato de Tribulus terrestris", "500mg", "**"]],
+        "tabela": [
+          [
+            "Zinco",
+            "11mg",
+            "100%"
+          ],
+          [
+            "Magnésio",
+            "210mg",
+            "50%"
+          ],
+          [
+            "Vitamina B6",
+            "1,3mg",
+            "100%"
+          ],
+          [
+            "Extrato de Tribulus terrestris",
+            "500mg",
+            "**"
+          ]
+        ],
         "composicao": "Zinco, magnésio, vitamina B6, extrato de Tribulus terrestris, cápsula de gelatina.",
-        "avisos": "Não recomendado para gestantes, lactantes e crianças."
-      }
+        "avisos": "Não recomendado para gestantes, lactantes e crianças.",
+        "descricao": "O Testo Black reúne zinco, magnésio e vitamina B6 com extrato de Tribulus, num composto pensado para o homem que treina e quer praticidade.",
+        "paraQuem": "Homens que treinam e preferem um composto em vez de vários potes.",
+        "combinaCom": "Creatina, para a rotina de força."
+      },
+      "precoDe": null
     },
     {
       "id": "18-acnever-oficialfarma",
@@ -492,13 +1121,43 @@
       "detalhe": {
         "resumo": "Cápsulas com vitaminas e zinco para quem quer cuidar da pele de dentro para fora.",
         "objetivo": "Cuidado com a pele",
-        "beneficios": ["Zinco", "Vitaminas A e E", "Biotina", "1 cápsula por dia"],
+        "beneficios": [
+          "Nutrientes escolhidos pensando na pele",
+          "Biotina, conhecida por cabelos e unhas",
+          "Complementa o skincare de dentro para fora",
+          "Discreto: ninguém precisa saber"
+        ],
         "modoUso": "Tome 1 cápsula ao dia, com água.",
         "porcao": "1 cápsula",
-        "tabela": [["Zinco", "11mg", "100%"], ["Vitamina A", "800µg", "100%"], ["Vitamina E", "15mg", "100%"], ["Biotina", "30µg", "100%"]],
+        "tabela": [
+          [
+            "Zinco",
+            "11mg",
+            "100%"
+          ],
+          [
+            "Vitamina A",
+            "800µg",
+            "100%"
+          ],
+          [
+            "Vitamina E",
+            "15mg",
+            "100%"
+          ],
+          [
+            "Biotina",
+            "30µg",
+            "100%"
+          ]
+        ],
         "composicao": "Zinco, vitamina A, vitamina E, biotina, cápsula de gelatina.",
-        "avisos": "Não é medicamento. Não recomendado para gestantes e lactantes."
-      }
+        "avisos": "Não é medicamento. Não recomendado para gestantes e lactantes.",
+        "descricao": "O Acnever junta zinco, vitaminas A e E e biotina, nutrientes ligados à saúde da pele, para quem quer cuidar dela também pela alimentação.",
+        "paraQuem": "Quem quer complementar os cuidados com a pele.",
+        "combinaCom": "Colágeno, para pele e cabelo."
+      },
+      "precoDe": null
     },
     {
       "id": "23-galao-max",
@@ -512,14 +1171,44 @@
       "detalhe": {
         "resumo": "Galão de 1,5 litro para manter a hidratação o treino inteiro, sem ficar indo ao bebedouro.",
         "objetivo": "Hidratação no treino e no dia a dia",
-        "beneficios": ["1,5 litro de capacidade", "Alça para transporte", "Tampa com bico", "Resistente"],
+        "beneficios": [
+          "Hidratação do começo ao fim do treino",
+          "Visual de quem leva o treino a sério",
+          "Reutilizável: adeus garrafinha descartável",
+          "Leva o pré-treino já misturado"
+        ],
         "modoUso": "Lave antes do primeiro uso. Use com água ou bebidas frias.",
         "porcao": "",
         "tabelaTitulo": "Especificações",
-        "tabela": [["Capacidade", "1,5 litro", ""], ["Material", "Plástico resistente", ""], ["Tampa", "Rosqueável com bico", ""], ["Transporte", "Alça integrada", ""]],
+        "tabela": [
+          [
+            "Capacidade",
+            "1,5 litro",
+            ""
+          ],
+          [
+            "Material",
+            "Plástico resistente",
+            ""
+          ],
+          [
+            "Tampa",
+            "Rosqueável com bico",
+            ""
+          ],
+          [
+            "Transporte",
+            "Alça integrada",
+            ""
+          ]
+        ],
         "composicao": "",
-        "avisos": "Não use com líquidos quentes."
-      }
+        "avisos": "Não use com líquidos quentes.",
+        "descricao": "Galão da Max Titanium para manter a hidratação durante todo o treino. Encheu em casa e não precisa mais ficar indo ao bebedouro.",
+        "paraQuem": "Quem treina pesado e esquece de beber água.",
+        "combinaCom": "Creatina, que pede boa hidratação no dia a dia."
+      },
+      "precoDe": null
     }
   ]
 }

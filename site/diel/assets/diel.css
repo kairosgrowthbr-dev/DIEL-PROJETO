@@ -868,3 +868,16 @@ main{overflow-x:clip}
 .card.is-tilt .card__in,.tile.is-tilt .tile__in{transition:border-color .3s,box-shadow .4s}
 .stage.is-tilt .stage__c,.stage__box.is-tilt .stage__c{transition:none}
 .ring-wrap:hover .ring{animation-play-state:running}
+
+/* ---------- Compra sempre em verde ---------- */
+.btn--buy{background:#25d366;color:#fff;box-shadow:0 10px 28px rgba(37,211,102,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn--buy:hover{box-shadow:0 16px 40px rgba(37,211,102,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* ---------- Preço com promoção (só quando houver precoDe real) ---------- */
+.price,.pi__price{flex-wrap:wrap}
+.price span,.pi__price span{display:inline-flex;align-items:baseline;gap:4px}
+.price s,.pi__price s{width:100%;font-family:var(--sans);font-weight:500;font-size:12.5px;color:var(--mut);text-decoration-color:#ff3550}
+.pi__price s{font-size:16px}
+.price em,.pi__price em{order:3;margin-left:6px;padding:3px 7px;border-radius:999px;background:#25d366;color:#fff;font-family:var(--sans);font-style:normal;font-weight:800;font-size:11px;align-self:center}
+.pi__price em{font-size:13px;padding:4px 10px}
+.facts:has(.fact:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}

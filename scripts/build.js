@@ -20,6 +20,11 @@ const versao = require('crypto').createHash('md5')
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const valor = (n) => n.toFixed(2).replace('.', ',');
+const preco = (p, cls) => {
+  const de = Number(p.precoDe) > p.preco ? Number(p.precoDe) : 0;
+  const off = de ? Math.round((1 - p.preco / de) * 100) : 0;
+  return `<p class="${cls}${de ? ' promo' : ''}">${de ? `<s>R$ ${valor(de)}</s><em>-${off}%</em>` : ''}<span><small>R$</small>${valor(p.preco)}</span></p>`;
+};
 const foto = (id) => { const f = fotos.find((n) => n.startsWith(id + '.')); return f ? '/produtos/' + encodeURIComponent(f) : null; };
 
 const produtos = dados.produtos.map((p) => ({ ...p, slug: slug(p.marca + ' ' + p.nome), img: foto(p.id), cat: slug(p.categoria) }));
@@ -136,7 +141,7 @@ function card(p) {
       <p class="card__br">${esc(p.marca)}<em>${esc(p.tamanho)}</em></p>
       <h3 class="card__nm">${esc(p.nome)}</h3>
       ${p.info ? `<p class="card__if">${esc(p.info)}</p>` : ''}
-      <div class="card__ft"><p class="price"><small>R$</small>${valor(p.preco)}</p><span class="card__go" aria-hidden="true">${ic.seta}</span></div>
+      <div class="card__ft">${preco(p, 'price')}<span class="card__go" aria-hidden="true">${ic.seta}</span></div>
     </div>
   </div>
 </a>`;
@@ -347,7 +352,8 @@ produtos.forEach((p, i) => {
   const icBen = [ic.raio, ic.escudo, ic.alvo, ic.tabela];
   const rel = produtos.filter((x) => x.categoria === p.categoria && x !== p).concat(produtos.filter((x) => x.categoria !== p.categoria)).slice(0, 4);
   const ant = produtos[(i - 1 + produtos.length) % produtos.length], prox = produtos[(i + 1) % produtos.length];
-  const fatos = [[p.tamanho, 'Embalagem'], [d.porcao ? d.porcao.replace(/\s*\(.*\)/, '') : p.categoria, d.porcao ? 'Porção' : 'Categoria'], [p.marca, 'Marca']];
+  const fatos = [[p.tamanho, 'Embalagem'], [d.porcao ? d.porcao.replace(/\s*\(.*\)/, '') : 'Pronto para usar', 'Porção']]
+    .concat(sabores.length > 1 ? [[sabores.length + ' sabores', 'Opções']] : []);
   const passos = (d.modoUso || '').split(/(?<=\.)\s+/).filter(Boolean);
 
   const html = `${head(`${p.marca} ${p.nome} ${p.tamanho} | ${LOJA} Suplementos`, d.resumo || p.info)}
@@ -365,15 +371,15 @@ ${topo('')}
         ${faixa(['Tele-entrega', 'Pedido rápido', 'Tudo explicado'], ' ponte--mini', 8)}
       </div>
       <div class="pi">
-        <p class="pi__br">${esc(p.marca)}<span class="pill">${esc(p.categoria)}</span><span class="pill">${esc(p.tamanho)}</span></p>
+        <p class="pi__br">${esc(p.marca)}<span class="pill">${esc(p.categoria)}</span></p>
         <h1 class="h3d h3d--md">${esc(p.nome)}</h1>
         ${d.resumo ? `<p class="pi__lead">${esc(d.resumo)}</p>` : ''}
-        <p class="pi__price"><small>R$</small>${valor(p.preco)}</p>
+        ${preco(p, 'pi__price')}
         ${d.objetivo ? `<div class="pi__goal">${ic.alvo}<div><small>Objetivo</small><b>${esc(d.objetivo)}</b></div></div>` : ''}
         ${sabores.length ? `<div class="opt"><span>Sabor</span><div class="opt__l">${sabores.map((s) => `<button type="button" class="fl">${esc(s.charAt(0).toUpperCase() + s.slice(1))}</button>`).join('')}</div></div>` : ''}
         <div class="buy">
           <div class="qty" aria-label="Quantidade"><button type="button" data-d="-1" aria-label="Diminuir">−</button><span>1</span><button type="button" data-d="1" aria-label="Aumentar">+</button></div>
-          <button type="button" class="btn" id="adicionar">${ic.sacola} Adicionar ao carrinho</button>
+          <button type="button" class="btn btn--buy" id="adicionar">${ic.sacola} Adicionar ao carrinho</button>
         </div>
         <div class="facts">${fatos.map(([b, s]) => `<div class="fact"><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('')}</div>
       </div>
@@ -387,23 +393,20 @@ ${topo('')}
       </div>
       <div class="panel panel--desc" role="tabpanel" id="t1" aria-labelledby="b1">
         <div class="desc">
-          <div class="desc__tx"><h3>O que é</h3><p>${esc(d.resumo || p.info)}</p>${d.composicao ? `<p class="desc__comp"><b>Composição:</b> ${esc(d.composicao)}</p>` : ''}</div>
+          <div class="desc__tx"><h3>Sobre o produto</h3><p>${esc(d.descricao || d.resumo || p.info)}</p>${d.composicao ? `<p class="desc__comp"><b>Composição:</b> ${esc(d.composicao)}</p>` : ''}</div>
           <ul class="desc__chips">
-            ${d.objetivo ? `<li>${ic.alvo}<span><small>Objetivo</small>${esc(d.objetivo)}</span></li>` : ''}
-            ${d.porcao ? `<li>${ic.tabela}<span><small>Porção</small>${esc(d.porcao)}</span></li>` : ''}
-            <li>${ic.escudo}<span><small>Embalagem</small>${esc(p.tamanho)} · ${esc(p.marca)}</span></li>
-            ${sabores.length ? `<li>${ic.raio}<span><small>Sabores</small>${sabores.length} ${sabores.length > 1 ? 'opções' : 'opção'}</span></li>` : ''}
+            ${d.paraQuem ? `<li>${ic.alvo}<span><small>Para quem é</small>${esc(d.paraQuem)}</span></li>` : ''}
+            ${d.combinaCom ? `<li>${ic.raio}<span><small>Combina com</small>${esc(d.combinaCom)}</span></li>` : ''}
           </ul>
         </div>
         ${(d.beneficios || []).length ? `<div class="dqx">
-          <div class="dqx__h"><p class="eyebrow">Destaques</p><h3>Por que escolher o ${esc(p.nome)}</h3></div>
+          <div class="dqx__h"><p class="eyebrow">Destaques</p><h3>Por que escolher ${esc(p.nome)}</h3></div>
           <ul class="dqx__g">${d.beneficios.map((b, k) => `<li class="dqx__it" style="--k:${k}"><span class="dqx__ic">${icBen[k % icBen.length]}</span><b>${esc(b)}</b><i class="dqx__ok" aria-hidden="true">✓</i></li>`).join('')}</ul>
         </div>` : ''}
       </div>
       <div class="panel" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
         <div>${tabela}</div>
-        <div><h3>${ehNutri ? 'Por porção' : 'Detalhes'}</h3>${ehNutri ? `<div class="sts">${stats}</div>` : `<ul class="dq">${(d.tabela || []).map((r, k) => `<li style="--k:${k}"><span class="dq__ic">${icBen[k % icBen.length]}</span><b>${esc(r[1])}<small>${esc(r[0])}</small></b></li>`).join('')}</ul>`}
-          ${d.objetivo ? `<div class="pi__goal">${ic.alvo}<div><small>Ideal para</small><b>${esc(d.objetivo)}</b></div></div>` : ''}</div>
+        <div><h3>${ehNutri ? 'Por porção' : 'Detalhes'}</h3>${ehNutri ? `<div class="sts">${stats}</div>` : `<ul class="dq">${(d.tabela || []).map((r, k) => `<li style="--k:${k}"><span class="dq__ic">${icBen[k % icBen.length]}</span><b>${esc(r[1])}<small>${esc(r[0])}</small></b></li>`).join('')}</ul>`}</div>
       </div>
       <div class="panel" role="tabpanel" id="t3" aria-labelledby="b3" hidden>
         <div><h3>Como usar</h3><ol class="steps">${passos.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
