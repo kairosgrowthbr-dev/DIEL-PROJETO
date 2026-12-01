@@ -169,6 +169,14 @@ function banner() {
     .replace(/\bBerzerk\b/gi, LOJA);
 }
 
+// ---------- faixa animada entre o banner e a apresentação (textos em catalogo.json -> "faixa") ----------
+function faixa() {
+  const itens = dados.faixa || [];
+  if (!itens.length) return '';
+  const trilho = (lista) => { const um = lista.map((t) => `<span>${esc(t)}</span>`).join(''); return `<div class="tk__trk">${um}${um}${um}${um}</div>`; };
+  return `<div class="ponte"><div class="tk tk--b" aria-hidden="true">${trilho([...itens].reverse())}</div><div class="tk tk--a" role="marquee" aria-label="${esc(itens.join(' · '))}">${trilho(itens)}</div></div>`;
+}
+
 // ---------- home: apresentação ----------
 const destaque = ['01-whey-max', '10-creatina-max', '08-crack-demons', '04-mass-titanium', '06-thermo-flame', '21-omega3-oficialfarma']
   .map((id) => produtos.find((p) => p.id === id)).filter((p) => p && p.img);
@@ -176,7 +184,6 @@ const anel = destaque.map((p, i) => `<a class="ring__it" href="/produto/${p.slug
 const tiles = cats.map((c, i) => {
   const ps = doCat(c), capa = ps.find((p) => p.img), min = Math.min(...ps.map((p) => p.preco));
   return `<a class="tile rv" href="/produtos/#cat-${slug(c)}"><div class="tile__in">
-    <span class="tile__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
     <div class="tile__img">${capa ? `<img src="${capa.img}" alt="" loading="lazy" width="800" height="800">` : ''}</div>
     <div class="tile__tx"><small>${ps.length} ${ps.length > 1 ? 'produtos' : 'produto'}</small><b>${esc(c)}</b><span>a partir de <strong>R$ ${valor(min)}</strong></span></div>
     <span class="tile__go" aria-hidden="true">${ic.seta}</span>
@@ -199,6 +206,7 @@ const home = `${head(`${LOJA} Suplementos`, dados.subtitulo)}
 ${topo('home')}
 <main>
 <div class="hero-slot">${banner()}</div>
+${faixa()}
 
 <section class="intro"><div class="wrap intro__g">
   <div class="intro__tx">
@@ -247,12 +255,12 @@ ${topo('home')}
 </div></section>
 
 ${zap && atend.foto ? `<section class="ceo"><div class="wrap ceo__g">
-  <div class="ceo__foto rv"><div class="ceo__frame"><img src="${atend.foto}" alt="${esc(atend.nome)}, ${esc(atend.cargo || 'CEO')} da ${esc(LOJA)}" loading="lazy" width="314" height="381"><span class="ceo__on"><i></i> online agora</span></div><div class="ceo__ring" aria-hidden="true"></div></div>
+  <div class="ceo__foto rv"><div class="ceo__frame"><img src="${atend.foto}" alt="${esc(atend.nome)}, ${esc(atend.cargo || 'CEO')} da ${esc(LOJA)}" loading="lazy" width="314" height="381"><span class="ceo__on"><i></i> online agora</span></div><div class="ceo__ring" aria-hidden="true"></div><div class="ceo__orb" aria-hidden="true"></div><div class="ceo__orb2" aria-hidden="true"></div></div>
   <div class="ceo__tx">
     <p class="eyebrow rv">${esc(atend.cargo || 'CEO')} da ${esc(LOJA)}</p>
     <h2 class="h3d h3d--md rv">Fale direto com o <em>${esc(atend.nome)}</em>.</h2>
     <p class="lead rv">Ficou na dúvida entre um whey e outro? Não sabe qual pré-treino aguenta? Chama o ${esc(atend.nome)}: ele te responde no WhatsApp e monta com você o stack certo para o seu objetivo.</p>
-    <div class="cta rv"><button type="button" class="btn" data-wz-open>${ic.zap} Conversar com o ${esc(atend.nome)} agora</button><a class="btn btn--ghost" href="/produtos/">Ver produtos</a></div>
+    <div class="cta rv"><button type="button" class="btn btn--zap" data-wz-open>${ic.zap} Conversar com o ${esc(atend.nome)} agora</button><a class="btn btn--ghost" href="/produtos/">Ver produtos</a></div>
   </div>
 </div></section>` : ''}
 

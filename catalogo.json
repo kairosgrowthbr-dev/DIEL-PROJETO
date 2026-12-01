@@ -4,6 +4,14 @@
   "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
   "whatsapp": "+55 54 98101-1660",
   "atendente": { "nome": "Diel", "cargo": "CEO", "foto": "/assets/diel.png" },
+  "faixa": [
+    "A nova melhor loja de suplementos de Gramado",
+    "Tele-entrega",
+    "A nova melhor loja de suplementos de Canela",
+    "Peça pelo WhatsApp",
+    "Siga no Instagram",
+    "Site em construção · novos produtos em breve"
+  ],
   "categorias": [
     "Whey protein",
     "Hipercalórico",

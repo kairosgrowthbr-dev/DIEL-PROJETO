@@ -59,7 +59,7 @@
     requestAnimationFrame(function () {
       var max = document.documentElement.scrollHeight - innerHeight;
       var p = max > 0 ? Math.min(1, Math.max(0, pageYOffset / max)) : 0;
-      if (prog) prog.style.setProperty('--p', p.toFixed(4));
+      if (prog) { prog.style.setProperty('--p', p.toFixed(4)); prog.parentNode.classList.toggle('on', p > 0.004); }
       if (hd) hd.classList.toggle('rolou', pageYOffset > 30);
       tkp = false;
     });
