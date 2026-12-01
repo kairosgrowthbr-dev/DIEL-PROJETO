@@ -4,3 +4,4 @@ node_modules/
 Thumbs.db
 .env
 .claude/settings.local.json
+.sync.log
