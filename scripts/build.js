@@ -24,7 +24,7 @@ const emOferta = (p) => Number(p.precoDe) > p.preco;
 const preco = (p, cls) => {
   const de = Number(p.precoDe) > p.preco ? Number(p.precoDe) : 0;
   const off = de ? Math.round((1 - p.preco / de) * 100) : 0;
-  const pz = de ? `<i class="pz">Oferta · de <s>R$ ${valor(de)}</s> por</i>` : '';
+  const pz = de ? (cls === 'price' ? `<i class="pz"><s>R$ ${valor(de)}</s></i>` : `<i class="pz">Oferta · de <s>R$ ${valor(de)}</s> por</i>`) : '';
   return `<p class="${cls}${de ? ' promo' : ''}">${pz}${de ? `<em>-${off}%</em>` : ''}<span><small>R$</small>${valor(p.preco)}</span></p>`;
 };
 const foto = (id) => { const f = fotos.find((n) => n.startsWith(id + '.')); return f ? '/produtos/' + encodeURIComponent(f) : null; };
@@ -433,4 +433,5 @@ ${scripts({ pagina: 'produto', produto: { slug: p.slug, nome: p.nome, marca: p.m
 });
 
 const semFoto = produtos.filter((p) => !p.img).map((p) => p.id);
+if (dados._aviso && produtos.some((p) => Number(p.precoDe) > p.preco)) console.warn('ATENÇÃO: ' + dados._aviso);
 console.log(`Site gerado em site/diel: home + /produtos/ + ${produtos.length} páginas de produto.${semFoto.length ? ' Sem foto: ' + semFoto.join(', ') : ''}`);

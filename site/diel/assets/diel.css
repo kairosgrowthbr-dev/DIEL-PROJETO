@@ -898,3 +898,6 @@ main{overflow-x:clip}
 .pz s{color:var(--mut);text-decoration-color:#ff3550;font-weight:600}
 .price.promo span,.pi__price.promo span{color:#fff}
 .price em,.pi__price em{order:0}
+.price .pz{white-space:nowrap;font-size:12px;letter-spacing:0;text-transform:none;margin-bottom:2px}
+.price .pz s{color:#9a9a9a}
+.price em{margin-left:0;margin-right:6px}

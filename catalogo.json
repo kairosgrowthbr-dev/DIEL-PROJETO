@@ -1,4 +1,5 @@
 {
+  "_aviso": "precoDe = valores PROVISÓRIOS de teste (pedido do dono). Trocar por preços reais ou apagar antes de publicar o site.",
   "loja": "Black Dragons",
   "titulo": "Suplementos",
   "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
@@ -88,7 +89,7 @@
         "paraQuem": "Quem treina e não consegue bater a proteína do dia só com comida.",
         "combinaCom": "Creatina, para somar força ao ganho de massa."
       },
-      "precoDe": null
+      "precoDe": 159.9
     },
     {
       "id": "02-hit-protein",
@@ -148,7 +149,7 @@
         "paraQuem": "Quem quer um whey para tomar todo dia sem pesar no bolso.",
         "combinaCom": "Creatina, misturada no mesmo shake."
       },
-      "precoDe": null
+      "precoDe": 134.9
     },
     {
       "id": "03-whey-hd-blackskull",
@@ -318,7 +319,7 @@
         "paraQuem": "Quem está em bulking e quer um ganho de peso mais limpo.",
         "combinaCom": "Whey protein, nos dias de treino mais pesado."
       },
-      "precoDe": null
+      "precoDe": 149.9
     },
     {
       "id": "10-creatina-max",
@@ -438,7 +439,7 @@
         "paraQuem": "Quem quer o padrão mais alto de pureza em creatina.",
         "combinaCom": "Whey HD, para uma rotina premium."
       },
-      "precoDe": null
+      "precoDe": 149.9
     },
     {
       "id": "13-creatine-beta-darklab",
@@ -483,7 +484,7 @@
         "paraQuem": "Quem faz treinos intensos, com muitas séries e pouco descanso.",
         "combinaCom": "Whey protein, no pós-treino."
       },
-      "precoDe": null
+      "precoDe": 99.9
     },
     {
       "id": "08-crack-demons",
@@ -528,7 +529,7 @@
         "paraQuem": "Usuários experientes de pré-treino, acostumados com cafeína.",
         "combinaCom": "Creatina, para somar energia e força."
       },
-      "precoDe": null
+      "precoDe": 159.9
     },
     {
       "id": "09-horus-max",
@@ -613,7 +614,7 @@
         "paraQuem": "Quem está em fase de definição e quer mais disposição no dia.",
         "combinaCom": "Whey HD, para preservar a massa magra na dieta."
       },
-      "precoDe": null
+      "precoDe": 39.9
     },
     {
       "id": "07-cafeina-oficialfarma",
@@ -828,7 +829,7 @@
         "paraQuem": "Quem come pouco peixe e quer equilibrar a alimentação.",
         "combinaCom": "Multivitamínico, para fechar a base da saúde."
       },
-      "precoDe": null
+      "precoDe": 64.9
     },
     {
       "id": "24-vitaminas-oficialfarma",
