@@ -13,7 +13,7 @@ const LOJA = dados.loja || 'DIEL';
 const fotos = fs.readdirSync(path.join(OUT, 'produtos'));
 // Versão dos assets = hash do conteúdo (mesmo resultado no Windows e no Mac, sem diffs à toa).
 const versao = require('crypto').createHash('md5')
-  .update(['diel.css', 'diel.js'].map((f) => fs.readFileSync(path.join(OUT, 'assets', f))).join('')).digest('hex').slice(0, 8);
+  .update(['diel.css', 'diel.js'].map((f) => fs.readFileSync(path.join(OUT, 'assets', f), 'utf8').replace(/\r\n/g, '\n')).join('')).digest('hex').slice(0, 8);
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
