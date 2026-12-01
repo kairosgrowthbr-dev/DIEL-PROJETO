@@ -170,6 +170,16 @@ function banner() {
     .replace(/\bBerzerk\b/gi, LOJA);
 }
 
+// ---------- bloco "Tem dúvida?" com WhatsApp (produtos) ----------
+function ajuda(msg) {
+  if (!zap) return '';
+  return `<div class="help rv">
+  ${atend.foto ? `<div class="help__av"><img src="${atend.foto}" alt="" width="314" height="381" loading="lazy"><i aria-hidden="true"></i></div>` : ''}
+  <div class="help__tx"><h3>Tem dúvida? Precisa de ajuda?</h3><p>Chame a ${esc(LOJA)} agora mesmo. ${atend.nome ? `O ${esc(atend.nome)} responde` : 'A gente responde'} no WhatsApp e te ajuda a escolher.</p></div>
+  <div class="help__b"><a class="btn btn--zap" href="https://wa.me/${zap}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic.zap} Chamar no WhatsApp</a>${atend.nome ? `<button type="button" class="btn btn--ghost" data-wz-open>Conversar com o ${esc(atend.nome)}</button>` : ''}</div>
+</div>`;
+}
+
 // ---------- faixa animada entre o banner e a apresentação (textos em catalogo.json -> "faixa") ----------
 function faixa(itens = dados.faixa || [], extra = '', vezes = 4) {
   if (!itens.length) return '';
@@ -302,6 +312,7 @@ ${secoes}
         <p class="empty" hidden>Nenhum produto encontrado. Tente outra busca.</p>
       </div>
     </div>
+    ${ajuda('Olá! Preciso de ajuda para escolher um suplemento.')}
   </div>
 </main>
 ${rodape()}
@@ -346,7 +357,11 @@ ${topo('')}
     <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/produtos/#cat-${p.cat}">${esc(p.categoria)}</a><span>/</span><b>${esc(p.nome)}</b></nav>
     <div class="pdp__g">
       <div class="stage">
-        <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}</div>
+        <div class="stage__box">
+          <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}<span class="stage__ring" aria-hidden="true"></span></div>
+          <div class="stage__floor" aria-hidden="true"></div>
+          <p class="stage__hint">Passe o mouse para girar</p>
+        </div>
         ${faixa(['Tele-entrega', 'Pedido rápido', 'Tudo explicado'], ' ponte--mini', 8)}
       </div>
       <div class="pi">
@@ -370,9 +385,20 @@ ${topo('')}
         <button class="tab" role="tab" aria-selected="false" aria-controls="t2" id="b2" tabindex="-1">${ehNutri ? 'Tabela nutricional' : 'Especificações'}</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="t3" id="b3" tabindex="-1">Modo de uso</button>
       </div>
-      <div class="panel" role="tabpanel" id="t1" aria-labelledby="b1">
-        <div><h3>O que é</h3><p>${esc(d.resumo || p.info)}</p>${d.objetivo ? `<p><b>Indicado para:</b> ${esc(d.objetivo).toLowerCase()}.</p>` : ''}${d.composicao ? `<p><b>Composição:</b> ${esc(d.composicao)}</p>` : ''}</div>
-        <div><h3>Destaques</h3><ul class="dq">${(d.beneficios || []).map((b, k) => `<li style="--k:${k}"><span class="dq__ic">${icBen[k % icBen.length]}</span><b>${esc(b)}</b></li>`).join('')}</ul></div>
+      <div class="panel panel--desc" role="tabpanel" id="t1" aria-labelledby="b1">
+        <div class="desc">
+          <div class="desc__tx"><h3>O que é</h3><p>${esc(d.resumo || p.info)}</p>${d.composicao ? `<p class="desc__comp"><b>Composição:</b> ${esc(d.composicao)}</p>` : ''}</div>
+          <ul class="desc__chips">
+            ${d.objetivo ? `<li>${ic.alvo}<span><small>Objetivo</small>${esc(d.objetivo)}</span></li>` : ''}
+            ${d.porcao ? `<li>${ic.tabela}<span><small>Porção</small>${esc(d.porcao)}</span></li>` : ''}
+            <li>${ic.escudo}<span><small>Embalagem</small>${esc(p.tamanho)} · ${esc(p.marca)}</span></li>
+            ${sabores.length ? `<li>${ic.raio}<span><small>Sabores</small>${sabores.length} ${sabores.length > 1 ? 'opções' : 'opção'}</span></li>` : ''}
+          </ul>
+        </div>
+        ${(d.beneficios || []).length ? `<div class="dqx">
+          <div class="dqx__h"><p class="eyebrow">Destaques</p><h3>Por que escolher o ${esc(p.nome)}</h3></div>
+          <ul class="dqx__g">${d.beneficios.map((b, k) => `<li class="dqx__it" style="--k:${k}"><span class="dqx__ic">${icBen[k % icBen.length]}</span><b>${esc(b)}</b><i class="dqx__ok" aria-hidden="true">✓</i></li>`).join('')}</ul>
+        </div>` : ''}
       </div>
       <div class="panel" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
         <div>${tabela}</div>
@@ -389,6 +415,7 @@ ${topo('')}
 <section class="rel"><div class="wrap">
   <div class="rel__h"><h2 class="h3d h3d--sm">Você também pode gostar</h2><div class="pn"><a href="/produto/${ant.slug}/">← ${esc(ant.nome)}</a><a href="/produto/${prox.slug}/">${esc(prox.nome)} →</a></div></div>
   <div class="grid">${rel.map(card).join('\n')}</div>
+  ${ajuda(`Olá! Tenho uma dúvida sobre o ${p.marca} ${p.nome} ${p.tamanho}.`)}
 </div></section>
 ${rodape()}
 ${scripts({ pagina: 'produto', produto: { slug: p.slug, nome: p.nome, marca: p.marca, preco: p.preco, img: p.img || '', tamanho: p.tamanho, categoria: p.categoria } })}`;

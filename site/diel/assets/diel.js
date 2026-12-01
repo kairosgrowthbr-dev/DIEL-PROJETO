@@ -143,6 +143,7 @@
   }
   $$('.card').forEach(function (c) { tilt(c, $('.card__in', c), 9); });
   $$('.tile').forEach(function (c) { tilt(c, $('.tile__in', c), 7); });
+  var stb = $('.stage__box'); if (stb) tilt(stb, $('.stage__c', stb), 16);
   var rw = $('.ring-wrap'); if (rw) tilt(rw, $('.ring', rw), 12);
 
   /* ---------- revelar ao rolar ---------- */
@@ -399,7 +400,7 @@
   }
 
   /* ---------- bento "por que": luz no cursor, números contando, abas de objetivo ---------- */
-  $$('.bx').forEach(function (b) {
+  $$('.bx, .dqx__it, .help').forEach(function (b) {
     b.addEventListener('pointermove', function (e) {
       var r = b.getBoundingClientRect();
       b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px');

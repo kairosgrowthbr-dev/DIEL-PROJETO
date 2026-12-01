@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/diel.css?v=d1e1bfe8">
+<link rel="stylesheet" href="/assets/diel.css?v=0d69a869">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="bg__aura bg__aura--a"></div><div class="bg__aura bg__aura--b"></div><div class="bg__aura bg__aura--c"></div><div class="bg__dots"></div><div class="bg__glow"></div><canvas id="fx"></canvas><div class="bg__vig"></div><div class="bg__grain"></div></div>
@@ -34,7 +34,11 @@
     <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/produtos/#cat-pre-treino">Pré-treino</a><span>/</span><b>Hórus</b></nav>
     <div class="pdp__g">
       <div class="stage">
-        <div class="stage__c"><img src="/produtos/09-horus-max.jpg" alt="Max Titanium Hórus 300g" width="800" height="800"></div>
+        <div class="stage__box">
+          <div class="stage__c"><img src="/produtos/09-horus-max.jpg" alt="Max Titanium Hórus 300g" width="800" height="800"><span class="stage__ring" aria-hidden="true"></span></div>
+          <div class="stage__floor" aria-hidden="true"></div>
+          <p class="stage__hint">Passe o mouse para girar</p>
+        </div>
         <div class="ponte ponte--mini"><div class="tk" role="marquee" aria-label="Tele-entrega · Pedido rápido · Tudo explicado"><div class="tk__trk"><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span><span>Tele-entrega</span><span>Pedido rápido</span><span>Tudo explicado</span></div></div></div>
       </div>
       <div class="pi">
@@ -58,9 +62,20 @@
         <button class="tab" role="tab" aria-selected="false" aria-controls="t2" id="b2" tabindex="-1">Tabela nutricional</button>
         <button class="tab" role="tab" aria-selected="false" aria-controls="t3" id="b3" tabindex="-1">Modo de uso</button>
       </div>
-      <div class="panel" role="tabpanel" id="t1" aria-labelledby="b1">
-        <div><h3>O que é</h3><p>Pré-treino equilibrado, com cafeína moderada: energia e foco sem exagero, bom para quem está começando.</p><p><b>Indicado para:</b> disposição e foco no treino.</p><p><b>Composição:</b> Cafeína, aminoácidos, vitaminas, aromatizante e edulcorante.</p></div>
-        <div><h3>Destaques</h3><ul class="dq"><li style="--k:0"><span class="dq__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>150mg de cafeína por dose</b></li><li style="--k:1"><span class="dq__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><b>Bom para iniciantes</b></li><li style="--k:2"><span class="dq__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><b>Sabor limão refrescante</b></li><li style="--k:3"><span class="dq__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 9v12"/></svg></span><b>Energia sem excesso</b></li></ul></div>
+      <div class="panel panel--desc" role="tabpanel" id="t1" aria-labelledby="b1">
+        <div class="desc">
+          <div class="desc__tx"><h3>O que é</h3><p>Pré-treino equilibrado, com cafeína moderada: energia e foco sem exagero, bom para quem está começando.</p><p class="desc__comp"><b>Composição:</b> Cafeína, aminoácidos, vitaminas, aromatizante e edulcorante.</p></div>
+          <ul class="desc__chips">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span><small>Objetivo</small>Disposição e foco no treino</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 9v12"/></svg><span><small>Porção</small>10g (1 dosador)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><small>Embalagem</small>300g · Max Titanium</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><small>Sabores</small>1 opção</span></li>
+          </ul>
+        </div>
+        <div class="dqx">
+          <div class="dqx__h"><p class="eyebrow">Destaques</p><h3>Por que escolher o Hórus</h3></div>
+          <ul class="dqx__g"><li class="dqx__it" style="--k:0"><span class="dqx__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><b>150mg de cafeína por dose</b><i class="dqx__ok" aria-hidden="true">✓</i></li><li class="dqx__it" style="--k:1"><span class="dqx__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><b>Bom para iniciantes</b><i class="dqx__ok" aria-hidden="true">✓</i></li><li class="dqx__it" style="--k:2"><span class="dqx__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span><b>Sabor limão refrescante</b><i class="dqx__ok" aria-hidden="true">✓</i></li><li class="dqx__it" style="--k:3"><span class="dqx__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 9v12"/></svg></span><b>Energia sem excesso</b><i class="dqx__ok" aria-hidden="true">✓</i></li></ul>
+        </div>
       </div>
       <div class="panel" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
         <div><div class="lbl">
@@ -127,6 +142,11 @@
     </div>
   </div>
 </a></div>
+  <div class="help rv">
+  <div class="help__av"><img src="/assets/diel.png" alt="" width="314" height="381" loading="lazy"><i aria-hidden="true"></i></div>
+  <div class="help__tx"><h3>Tem dúvida? Precisa de ajuda?</h3><p>Chame a Black Dragons agora mesmo. O Diel responde no WhatsApp e te ajuda a escolher.</p></div>
+  <div class="help__b"><a class="btn btn--zap" href="https://wa.me/5554981011660?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Max%20Titanium%20H%C3%B3rus%20300g." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg> Chamar no WhatsApp</a><button type="button" class="btn btn--ghost" data-wz-open>Conversar com o Diel</button></div>
+</div>
 </div></section>
 <footer class="ft"><div class="wrap">
   <div class="ft__g">
@@ -159,6 +179,6 @@
   <span class="wz__ico" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg></span>
 </div>
 <script>window.DIEL={"loja":"Black Dragons","whatsapp":"5554981011660","atendente":"Diel","foto":"/assets/diel.png","pagina":"produto","produto":{"slug":"max-titanium-horus","nome":"Hórus","marca":"Max Titanium","preco":89.9,"img":"/produtos/09-horus-max.jpg","tamanho":"300g","categoria":"Pré-treino"}}</script>
-<script src="/assets/diel.js?v=d1e1bfe8" defer></script>
+<script src="/assets/diel.js?v=0d69a869" defer></script>
 </body>
 </html>
