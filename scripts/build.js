@@ -1,5 +1,6 @@
-// Gera o site DIEL em site/diel/ a partir de catalogo.json.
-//   site/diel/index.html                 -> home (slider + catálogo)
+// Gera o site em site/diel/ a partir de catalogo.json.
+//   site/diel/index.html                 -> home (banner + apresentação da loja)
+//   site/diel/produtos/index.html        -> todos os produtos, em colunas por categoria
 //   site/diel/produto/<slug>/index.html  -> página de cada produto
 // Uso: npm run build
 const fs = require('fs');
@@ -7,10 +8,11 @@ const path = require('path');
 
 const RAIZ = path.join(__dirname, '..');
 const OUT = path.join(RAIZ, 'site', 'diel');
+const FOTOS = path.join(OUT, 'produtos');
 const ESPELHO = path.join(RAIZ, 'site', 'berzerk.com.br', 'index.html');
 const dados = JSON.parse(fs.readFileSync(path.join(RAIZ, 'catalogo.json'), 'utf8'));
-const LOJA = dados.loja || 'DIEL';
-const fotos = fs.readdirSync(path.join(OUT, 'produtos'));
+const LOJA = dados.loja || 'Black Dragons';
+const fotos = fs.readdirSync(FOTOS).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
 // Versão dos assets = hash do conteúdo (mesmo resultado no Windows e no Mac, sem diffs à toa).
 const versao = require('crypto').createHash('md5')
   .update(['diel.css', 'diel.js'].map((f) => fs.readFileSync(path.join(OUT, 'assets', f), 'utf8').replace(/\r\n/g, '\n')).join('')).digest('hex').slice(0, 8);
@@ -22,6 +24,8 @@ const foto = (id) => { const f = fotos.find((n) => n.startsWith(id + '.')); retu
 
 const produtos = dados.produtos.map((p) => ({ ...p, slug: slug(p.marca + ' ' + p.nome), img: foto(p.id), cat: slug(p.categoria) }));
 const cats = dados.categorias.filter((c) => produtos.some((p) => p.categoria === c));
+const marcas = [...new Set(produtos.map((p) => p.marca))];
+const doCat = (c) => produtos.filter((p) => p.categoria === c);
 
 const ic = {
   busca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -30,8 +34,13 @@ const ic = {
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   alvo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  escudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+  tabela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M12 9v12"/></svg>',
+  raio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
   zap: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>'
 };
+
+const logo = (extra = '') => `<a class="logo" href="/" aria-label="${esc(LOJA)} — início"${extra}><b>${esc(LOJA)}</b><small>Suplementos</small></a>`;
 
 function head(titulo, desc) {
   return `<!doctype html>
@@ -41,38 +50,41 @@ function head(titulo, desc) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#060606">
+<meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/diel.css?v=${versao}">
 </head>
-<body>`;
+<body>
+<div class="bg" aria-hidden="true"><canvas id="fx"></canvas><div class="bg__scales"></div><div class="bg__glow"></div></div>`;
 }
 
-function topo(home) {
-  const link = (c) => `${home ? '' : '/'}#cat-${slug(c)}`;
+function topo(atual) {
+  const lk = (href, txt, id) => `<a href="${href}"${atual === id ? ' aria-current="page"' : ''}>${txt}</a>`;
   return `<header class="hd"><div class="wrap">
   <button class="ib menu-btn" data-menu aria-label="Abrir menu">${ic.menu}</button>
-  <a class="logo" href="/" aria-label="${esc(LOJA)} — início"><b>${esc(LOJA)}</b><small>Suplementos</small></a>
-  <nav class="nav" aria-label="Categorias">${cats.map((c) => `<a href="${link(c)}">${esc(c)}</a>`).join('')}</nav>
+  ${logo()}
+  <nav class="nav" aria-label="Principal">${lk('/', 'Início', 'home')}${lk('/produtos/', 'Produtos', 'produtos')}${cats.slice(0, 5).map((c) => `<a href="/produtos/#cat-${slug(c)}">${esc(c)}</a>`).join('')}</nav>
   <div class="hd__act">
     <button class="ib" data-busca-btn aria-label="Buscar produtos">${ic.busca}</button>
     <button class="ib" data-cart aria-label="Abrir carrinho">${ic.sacola}<span class="ct">0</span></button>
   </div>
 </div></header>
 <div class="mnav" aria-hidden="true"><div class="mnav__bg"></div><div class="mnav__p">
-  <a class="logo" href="/"><b>${esc(LOJA)}</b><small>Suplementos</small></a>
-  ${cats.map((c) => { const n = produtos.filter((p) => p.categoria === c).length; return `<a class="lk" href="${link(c)}">${esc(c)}<span>${n}</span></a>`; }).join('')}
+  ${logo()}
+  <a class="lk" href="/">Início</a>
+  <a class="lk" href="/produtos/">Todos os produtos<span>${produtos.length}</span></a>
+  ${cats.map((c) => `<a class="lk" href="/produtos/#cat-${slug(c)}">${esc(c)}<span>${doCat(c).length}</span></a>`).join('')}
 </div></div>`;
 }
 
 function rodape() {
   return `<footer class="ft"><div class="wrap">
   <div class="ft__g">
-    <div><p class="ft__big" aria-hidden="true">${esc(LOJA)}</p><p>Suplementos das melhores marcas para o seu treino e a sua rotina.</p></div>
-    <div><h4>Categorias</h4><ul>${cats.slice(0, 4).map((c) => `<li><a href="/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
-    <div><h4>Mais</h4><ul>${cats.slice(4).map((c) => `<li><a href="/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}<li><a href="/#catalogo">Todos os produtos</a></li></ul></div>
+    <div>${logo()}<p>Suplementos originais das melhores marcas, para o seu treino e a sua rotina.</p></div>
+    <div><h4>Loja</h4><ul><li><a href="/">Início</a></li><li><a href="/produtos/">Todos os produtos</a></li>${cats.slice(0, 2).map((c) => `<li><a href="/produtos/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
+    <div><h4>Categorias</h4><ul>${cats.slice(2).map((c) => `<li><a href="/produtos/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
   </div>
   <div class="ft__b"><span>© ${new Date().getFullYear()} ${esc(LOJA)} Suplementos</span><span>Suplementos alimentares não substituem uma alimentação equilibrada.</span></div>
 </div></footer>
@@ -113,54 +125,118 @@ function card(p) {
 </a>`;
 }
 
-// ---------- slider do topo (mantido do site antigo, sem a marca) ----------
-function slider() {
+// ---------- banner do topo: só o primeiro slide do slider antigo ----------
+function fechaTag(s, i, tag) {
+  const re = new RegExp(`<${tag}\\b|</${tag}>`, 'g');
+  re.lastIndex = i; let n = 0, m;
+  while ((m = re.exec(s))) { n += m[0][1] === '/' ? -1 : 1; if (n === 0) return m.index + m[0].length; }
+  return -1;
+}
+function banner() {
   if (!fs.existsSync(ESPELHO)) return '';
   const h = fs.readFileSync(ESPELHO, 'utf8');
   const a = h.indexOf('<section id="shopify-section-template--28389308170408__home_banner_slider');
   const b = h.indexOf('<div id="shopify-section-template--28389308170408__bw_prazo');
   if (a < 0 || b < a) return '';
-  return h.slice(a, b)
+  let s = h.slice(a, b);
+  // remove do 2º slide em diante, as setas e as bolinhas
+  const slides = []; let k = -1;
+  while ((k = s.indexOf('<div class="combo-slide"', k + 1)) > -1) slides.push(k);
+  if (slides.length > 1) s = s.slice(0, slides[1]) + s.slice(fechaTag(s, slides[slides.length - 1], 'div'));
+  for (const sel of ['<button class="combo-nav', '<div class="combo-dots"']) {
+    let i; while ((i = s.indexOf(sel)) > -1) s = s.slice(0, i) + s.slice(fechaTag(s, i, sel.includes('button') ? 'button' : 'div'));
+  }
+  return s.replace('data-hbs-slider', 'data-hbs-off').replace(/data-autoplay="\d+"/, 'data-autoplay="0"')
     .replace(/https?:\/\/(www\.)?berzerk\.com\.br\//g, '/')
     .replace(/\/\/(www\.)?berzerk\.com\.br\//g, '/')
-    .replace(/href="\/(black|collections\/[^"]*)"/g, 'href="#catalogo"')
+    .replace(/href="\/(black|collections\/[^"]*)"/g, 'href="/produtos/"')
     .replace(/\bBerzerk\b/gi, LOJA);
 }
 
-// ---------- home ----------
-const grupos = cats.map((c) => {
-  const itens = produtos.filter((p) => p.categoria === c);
-  return `<h3 class="grp" data-cat="${slug(c)}"><b>${esc(c)}</b><span>${itens.length} ${itens.length > 1 ? 'produtos' : 'produto'}</span></h3>\n${itens.map(card).join('\n')}`;
-}).join('\n');
-const chips = [['*', 'Todos', produtos.length], ...cats.map((c) => [slug(c), c, produtos.filter((p) => p.categoria === c).length])]
-  .map(([f, n, q], i) => `<button type="button" class="chip${i === 0 ? ' on' : ''}" data-f="${f}">${esc(n)}<i>${q}</i></button>`).join('');
+// ---------- home: apresentação ----------
+const destaque = ['01-whey-max', '10-creatina-max', '08-crack-demons', '04-mass-titanium', '06-thermo-flame', '21-omega3-oficialfarma']
+  .map((id) => produtos.find((p) => p.id === id)).filter((p) => p && p.img);
+const anel = destaque.map((p, i) => `<a class="ring__it" href="/produto/${p.slug}/" style="--i:${i}" aria-label="${esc(p.marca + ' ' + p.nome)}"><img src="${p.img}" alt="" width="800" height="800"></a>`).join('');
+const tiles = cats.map((c) => {
+  const ps = doCat(c), capa = ps.find((p) => p.img), min = Math.min(...ps.map((p) => p.preco));
+  return `<a class="tile rv" href="/produtos/#cat-${slug(c)}"><div class="tile__in">
+    <div class="tile__img">${capa ? `<img src="${capa.img}" alt="" loading="lazy" width="800" height="800">` : ''}</div>
+    <div class="tile__tx"><b>${esc(c)}</b><span>${ps.length} ${ps.length > 1 ? 'produtos' : 'produto'} · a partir de R$ ${valor(min)}</span></div>
+    <span class="tile__go" aria-hidden="true">${ic.seta}</span>
+  </div></a>`;
+}).join('');
 
 const home = `${head(`${LOJA} Suplementos`, dados.subtitulo)}
-${topo(true)}
+${topo('home')}
 <main>
-<div class="hero-slot">${slider()}</div>
-<section class="cat" id="catalogo">
-  <div class="grain"></div>
-  <div class="wrap">
-    <div class="cat__head">
-      <div><h2 class="t3d">${esc(dados.titulo)}</h2><p class="cat__sub">${esc(dados.subtitulo)} <span id="contagem">${produtos.length} produtos</span>.</p></div>
-      <div class="tools">
-        <label class="search"><span class="sr">Buscar</span>${ic.busca}<input id="busca" type="search" placeholder="Buscar whey, creatina, marca…" autocomplete="off"></label>
-        <label><span class="sr">Ordenar</span><select id="ordem" class="sel"><option value="padrao">Por categoria</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select></label>
-      </div>
-    </div>
-    <div class="chips" role="toolbar" aria-label="Filtrar por categoria">${chips}</div>
-    <div class="grid" id="grade">
-${grupos}
-      <p class="empty" hidden>Nenhum produto encontrado. Tente outra busca.</p>
-    </div>
+<div class="hero-slot">${banner()}</div>
+
+<section class="intro"><div class="wrap intro__g">
+  <div class="intro__tx">
+    <p class="eyebrow rv">${esc(LOJA)} · Suplementos</p>
+    <h1 class="h3d rv">Força para o seu treino.<br><span>Resultado na sua rotina.</span></h1>
+    <p class="lead rv">Whey, creatina, pré-treino, vitaminas e acessórios das marcas que você já confia. Tudo num só lugar, com tabela nutricional e modo de uso de cada produto.</p>
+    <div class="cta rv"><a class="btn" href="/produtos/">Conhecer os produtos ${ic.seta}</a><a class="btn btn--ghost" href="#categorias">Ver categorias</a></div>
+    <ul class="stats rv"><li><b>${produtos.length}</b><span>produtos</span></li><li><b>${cats.length}</b><span>categorias</span></li><li><b>${marcas.length}</b><span>marcas</span></li></ul>
   </div>
-</section>
+  <div class="ring-wrap" aria-label="Produtos em destaque"><div class="ring" style="--n:${destaque.length}">${anel}</div><div class="ring__floor"></div></div>
+</div></section>
+
+<section class="why"><div class="wrap why__g">
+  <div class="why__it rv">${ic.escudo}<b>Marcas originais</b><p>${esc(marcas.slice(0, 4).join(', '))} e mais.</p></div>
+  <div class="why__it rv">${ic.tabela}<b>Tudo explicado</b><p>Tabela nutricional, objetivo e modo de uso em cada produto.</p></div>
+  <div class="why__it rv">${ic.raio}<b>Para cada objetivo</b><p>Ganho de massa, energia, definição, saúde e recuperação.</p></div>
+</div></section>
+
+<section class="cats" id="categorias"><div class="wrap">
+  <div class="sec-h"><div><p class="eyebrow">Categorias</p><h2 class="h3d h3d--md">Escolha o seu objetivo</h2></div><a class="btn btn--ghost btn--sm" href="/produtos/">Ver tudo ${ic.seta}</a></div>
+  <div class="tiles">${tiles}</div>
+</div></section>
+
+<section class="band"><div class="wrap band__in rv">
+  <div><h2 class="h3d h3d--md">Pronto para evoluir?</h2><p>${produtos.length} produtos separados por categoria, com preço e detalhes.</p></div>
+  <a class="btn" href="/produtos/">Ir para os produtos ${ic.seta}</a>
+</div></section>
 </main>
 ${rodape()}
 ${scripts({})}`;
-
 fs.writeFileSync(path.join(OUT, 'index.html'), home);
+
+// ---------- página de produtos (colunas: categorias | produtos) ----------
+const secoes = cats.map((c) => {
+  const ps = doCat(c);
+  return `<section class="pcat" id="cat-${slug(c)}" data-cat="${slug(c)}">
+  <div class="pcat__h"><h2>${esc(c)}</h2><span>${ps.length} ${ps.length > 1 ? 'produtos' : 'produto'}</span></div>
+  <div class="grid">${ps.map(card).join('\n')}</div>
+</section>`;
+}).join('\n');
+const lateral = [['*', 'Todos', produtos.length], ...cats.map((c) => [slug(c), c, doCat(c).length])]
+  .map(([f, n, q], i) => `<button type="button" class="side__it${i === 0 ? ' on' : ''}" data-f="${f}"><span>${esc(n)}</span><i>${q}</i></button>`).join('');
+
+const pagProdutos = `${head(`Produtos | ${LOJA} Suplementos`, `Todos os suplementos da ${LOJA}, por categoria.`)}
+${topo('produtos')}
+<main class="pp">
+  <div class="wrap">
+    <div class="pp__h">
+      <div><nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><b>Produtos</b></nav><h1 class="h3d h3d--md">Produtos</h1><p class="lead"><span id="contagem">${produtos.length} produtos</span> em ${cats.length} categorias.</p></div>
+      <div class="tools">
+        <label class="search"><span class="sr">Buscar</span>${ic.busca}<input id="busca" type="search" placeholder="Buscar whey, creatina, marca…" autocomplete="off"></label>
+        <label><span class="sr">Ordenar</span><select id="ordem" class="sel"><option value="padrao">Ordem da loja</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="nome">Nome (A–Z)</option></select></label>
+      </div>
+    </div>
+    <div class="pp__g">
+      <aside class="side" aria-label="Categorias"><p class="side__t">Categorias</p><div class="side__l" role="toolbar">${lateral}</div></aside>
+      <div class="pp__main" id="grade">
+${secoes}
+        <p class="empty" hidden>Nenhum produto encontrado. Tente outra busca.</p>
+      </div>
+    </div>
+  </div>
+</main>
+${rodape()}
+${scripts({ pagina: 'produtos' })}`;
+// a pasta /produtos já guarda as fotos; a página fica em produtos/index.html
+fs.writeFileSync(path.join(FOTOS, 'index.html'), pagProdutos);
 
 // ---------- páginas de produto ----------
 fs.rmSync(path.join(OUT, 'produto'), { recursive: true, force: true });
@@ -182,11 +258,10 @@ produtos.forEach((p, i) => {
   const passos = (d.modoUso || '').split(/(?<=\.)\s+/).filter(Boolean);
 
   const html = `${head(`${p.marca} ${p.nome} ${p.tamanho} | ${LOJA} Suplementos`, d.resumo || p.info)}
-${topo(false)}
+${topo('')}
 <main class="pdp">
-  <div class="grain"></div>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/#cat-${p.cat}">${esc(p.categoria)}</a><span>/</span><b>${esc(p.nome)}</b></nav>
+    <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/produtos/#cat-${p.cat}">${esc(p.categoria)}</a><span>/</span><b>${esc(p.nome)}</b></nav>
     <div class="pdp__g">
       <div class="stage">
         <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}<span class="stage__ring" aria-hidden="true"></span></div>
@@ -195,7 +270,7 @@ ${topo(false)}
       </div>
       <div class="pi">
         <p class="pi__br">${esc(p.marca)}<span class="pill">${esc(p.categoria)}</span><span class="pill">${esc(p.tamanho)}</span></p>
-        <h1>${esc(p.nome)}</h1>
+        <h1 class="h3d h3d--md">${esc(p.nome)}</h1>
         ${d.resumo ? `<p class="pi__lead">${esc(d.resumo)}</p>` : ''}
         <p class="pi__price"><small>R$</small>${valor(p.preco)}</p>
         ${d.objetivo ? `<div class="pi__goal">${ic.alvo}<div><small>Objetivo</small><b>${esc(d.objetivo)}</b></div></div>` : ''}
@@ -230,7 +305,7 @@ ${topo(false)}
   </div>
 </main>
 <section class="rel"><div class="wrap">
-  <div class="rel__h"><h2>Você também pode gostar</h2><div class="pn"><a href="/produto/${ant.slug}/">← ${esc(ant.nome)}</a><a href="/produto/${prox.slug}/">${esc(prox.nome)} →</a></div></div>
+  <div class="rel__h"><h2 class="h3d h3d--sm">Você também pode gostar</h2><div class="pn"><a href="/produto/${ant.slug}/">← ${esc(ant.nome)}</a><a href="/produto/${prox.slug}/">${esc(prox.nome)} →</a></div></div>
   <div class="grid">${rel.map(card).join('\n')}</div>
 </div></section>
 ${rodape()}
@@ -242,4 +317,4 @@ ${scripts({ produto: { slug: p.slug, nome: p.nome, marca: p.marca, preco: p.prec
 });
 
 const semFoto = produtos.filter((p) => !p.img).map((p) => p.id);
-console.log(`Site gerado em site/diel: home + ${produtos.length} páginas de produto.${semFoto.length ? ' Sem foto: ' + semFoto.join(', ') : ''}`);
+console.log(`Site gerado em site/diel: home + /produtos/ + ${produtos.length} páginas de produto.${semFoto.length ? ' Sem foto: ' + semFoto.join(', ') : ''}`);
