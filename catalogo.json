@@ -1,0 +1,265 @@
+{
+  "titulo": "Suplementos",
+  "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
+  "categorias": [
+    "Whey protein",
+    "Hipercalórico",
+    "Creatina",
+    "Pré-treino",
+    "Termogênico",
+    "Saúde e vitaminas",
+    "Acessórios"
+  ],
+  "produtos": [
+    {
+      "id": "01-whey-max",
+      "categoria": "Whey protein",
+      "marca": "Max Titanium",
+      "nome": "100% Whey",
+      "tamanho": "900g",
+      "info": "20g de proteína por dose",
+      "sabores": "Caramelo macchiato, cappuccino, banoffee",
+      "preco": 129.9
+    },
+    {
+      "id": "02-hit-protein",
+      "categoria": "Whey protein",
+      "marca": "Adaptogen",
+      "nome": "Hit Protein",
+      "tamanho": "900g",
+      "info": "20g de proteína por dose",
+      "sabores": "Chocolate, baunilha, morango, cookies and cream, beijinho",
+      "preco": 109.9
+    },
+    {
+      "id": "03-whey-hd-blackskull",
+      "categoria": "Whey protein",
+      "marca": "Black Skull",
+      "nome": "100% Whey HD",
+      "tamanho": "900g",
+      "info": "21g de proteína por dose",
+      "sabores": "Chocolate, baunilha, morango",
+      "preco": 119.9
+    },
+    {
+      "id": "04-mass-titanium",
+      "categoria": "Hipercalórico",
+      "marca": "Max Titanium",
+      "nome": "Mass Titanium 17500",
+      "tamanho": "3kg",
+      "info": "134g carbo · 17g proteína",
+      "sabores": "Chocolate",
+      "preco": 119.9
+    },
+    {
+      "id": "05-dark-mass",
+      "categoria": "Hipercalórico",
+      "marca": "Dark Lab",
+      "nome": "Dark Mass",
+      "tamanho": "3kg",
+      "info": "125g carbo · 22g proteína",
+      "sabores": "Chocolate",
+      "preco": 119.9
+    },
+    {
+      "id": "10-creatina-max",
+      "categoria": "Creatina",
+      "marca": "Max Titanium",
+      "nome": "Creatina Monohidratada",
+      "tamanho": "300g",
+      "info": "",
+      "sabores": "",
+      "preco": 89.9
+    },
+    {
+      "id": "11-creatine-darklab",
+      "categoria": "Creatina",
+      "marca": "Dark Lab",
+      "nome": "Pure Creatine",
+      "tamanho": "300g",
+      "info": "",
+      "sabores": "",
+      "preco": 79.9
+    },
+    {
+      "id": "12-creapure-max",
+      "categoria": "Creatina",
+      "marca": "Max Titanium",
+      "nome": "Creatina Creapure",
+      "tamanho": "250g",
+      "info": "",
+      "sabores": "",
+      "preco": 119.9
+    },
+    {
+      "id": "13-creatine-beta-darklab",
+      "categoria": "Creatina",
+      "marca": "Dark Lab",
+      "nome": "Creatina + Beta-alanina",
+      "tamanho": "300g",
+      "info": "",
+      "sabores": "",
+      "preco": 79.9
+    },
+    {
+      "id": "08-crack-demons",
+      "categoria": "Pré-treino",
+      "marca": "Demons Lab",
+      "nome": "Crack",
+      "tamanho": "300g",
+      "info": "400mg de cafeína por dose",
+      "sabores": "",
+      "preco": 129.9
+    },
+    {
+      "id": "09-horus-max",
+      "categoria": "Pré-treino",
+      "marca": "Max Titanium",
+      "nome": "Hórus",
+      "tamanho": "300g",
+      "info": "150mg de cafeína por dose",
+      "sabores": "Limão",
+      "preco": 89.9
+    },
+    {
+      "id": "06-thermo-flame",
+      "categoria": "Termogênico",
+      "marca": "Black Skull",
+      "nome": "Thermo Flame",
+      "tamanho": "60 cápsulas",
+      "info": "360mg de cafeína por dose",
+      "sabores": "",
+      "preco": 29.9
+    },
+    {
+      "id": "07-cafeina-oficialfarma",
+      "categoria": "Termogênico",
+      "marca": "Oficial Farma",
+      "nome": "Cafeína",
+      "tamanho": "120 cápsulas",
+      "info": "200mg por dose",
+      "sabores": "",
+      "preco": 54.9
+    },
+    {
+      "id": "19-glutamina-max",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Max Titanium",
+      "nome": "L-Glutamina",
+      "tamanho": "150g",
+      "info": "",
+      "sabores": "",
+      "preco": 54.9
+    },
+    {
+      "id": "20-glutamina-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "L-Glutamina 500mg",
+      "tamanho": "120 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 39.9
+    },
+    {
+      "id": "14-colageno-darklab",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Dark Lab",
+      "nome": "Colágeno Hidrolisado",
+      "tamanho": "120 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 49.9
+    },
+    {
+      "id": "21-omega3-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Ômega 3",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 49.9
+    },
+    {
+      "id": "24-vitaminas-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Vitaminas A, C, D, E e Zinco",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 49.9
+    },
+    {
+      "id": "22-multibody",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Bodyclean",
+      "nome": "Multi Body",
+      "tamanho": "60 cápsulas",
+      "info": "Multivitamínico",
+      "sabores": "",
+      "preco": 29.9
+    },
+    {
+      "id": "25-imune-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Imune Of",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 54.9
+    },
+    {
+      "id": "15-tribullus-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Tribulus Terrestris 500mg",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 49.9
+    },
+    {
+      "id": "16-maca-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Maca Peruana 500mg",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 39.9
+    },
+    {
+      "id": "17-testo-black-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Testo Black",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 119.9
+    },
+    {
+      "id": "18-acnever-oficialfarma",
+      "categoria": "Saúde e vitaminas",
+      "marca": "Oficial Farma",
+      "nome": "Acnever",
+      "tamanho": "60 cápsulas",
+      "info": "",
+      "sabores": "",
+      "preco": 64.9
+    },
+    {
+      "id": "23-galao-max",
+      "categoria": "Acessórios",
+      "marca": "Max Titanium",
+      "nome": "Galão",
+      "tamanho": "1,5 litro",
+      "info": "",
+      "sabores": "",
+      "preco": 39.9
+    }
+  ]
+}
