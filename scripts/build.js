@@ -20,11 +20,12 @@ const versao = require('crypto').createHash('md5')
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const valor = (n) => n.toFixed(2).replace('.', ',');
+const emOferta = (p) => Number(p.precoDe) > p.preco;
 const preco = (p, cls) => {
   const de = Number(p.precoDe) > p.preco ? Number(p.precoDe) : 0;
   const off = de ? Math.round((1 - p.preco / de) * 100) : 0;
-  const pz = !de && dados.promo ? `<i class="pz">${esc(dados.promo.rotulo || dados.promo.titulo)}</i>` : '';
-  return `<p class="${cls}${de ? ' promo' : ''}">${pz}${de ? `<s>R$ ${valor(de)}</s><em>-${off}%</em>` : ''}<span><small>R$</small>${valor(p.preco)}</span></p>`;
+  const pz = de ? `<i class="pz">Oferta · de <s>R$ ${valor(de)}</s> por</i>` : '';
+  return `<p class="${cls}${de ? ' promo' : ''}">${pz}${de ? `<em>-${off}%</em>` : ''}<span><small>R$</small>${valor(p.preco)}</span></p>`;
 };
 const foto = (id) => { const f = fotos.find((n) => n.startsWith(id + '.')); return f ? '/produtos/' + encodeURIComponent(f) : null; };
 
@@ -137,7 +138,7 @@ function card(p) {
   const busca = [p.nome, p.marca, p.categoria, p.info, p.sabores, p.detalhe?.objetivo].join(' ');
   return `<a class="card rv" href="/produto/${p.slug}/" data-cat="${p.cat}" data-preco="${p.preco}" data-nome="${esc(p.nome)}" data-busca="${esc(busca)}">
   <div class="card__in">
-    <div class="card__img">${dados.promo ? `<span class="card__off">${ic.raio}Oferta</span>` : ''}${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" loading="lazy" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}</div>
+    <div class="card__img">${emOferta(p) ? `<span class="card__off">${ic.raio}Oferta</span>` : ''}${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" loading="lazy" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}</div>
     <div class="card__tx">
       <p class="card__br">${esc(p.marca)}<em>${esc(p.tamanho)}</em></p>
       <h3 class="card__nm">${esc(p.nome)}</h3>
@@ -377,7 +378,7 @@ ${topo('')}
         <h1 class="h3d h3d--md">${esc(p.nome)}</h1>
         ${d.resumo ? `<p class="pi__lead">${esc(d.resumo)}</p>` : ''}
         ${preco(p, 'pi__price')}
-        ${dados.promo ? `<p class="pi__promo">${ic.raio}<span><b>${esc(dados.promo.titulo)}</b>${esc(dados.promo.texto || '')}</span></p>` : ''}
+        ${emOferta(p) ? `<p class="pi__promo">${ic.raio}<span><b>Oferta: economize R$ ${valor(p.precoDe - p.preco)}</b>${esc((dados.promo && dados.promo.texto) || 'Preço especial por tempo limitado')}</span></p>` : ''}
         ${d.objetivo ? `<div class="pi__goal">${ic.alvo}<div><small>Objetivo</small><b>${esc(d.objetivo)}</b></div></div>` : ''}
         ${sabores.length ? `<div class="opt"><span>Sabor</span><div class="opt__l">${sabores.map((s) => `<button type="button" class="fl">${esc(s.charAt(0).toUpperCase() + s.slice(1))}</button>`).join('')}</div></div>` : ''}
         <div class="buy">

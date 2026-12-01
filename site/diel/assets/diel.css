@@ -895,3 +895,6 @@ main{overflow-x:clip}
 .promo-pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:#d9fdd3;font-size:13px;font-weight:700}
 .promo-pill svg{width:18px;height:18px;padding:3px;border-radius:50%;background:#25d366;color:#fff}
 @media(max-width:600px){.card__off{font-size:9px;padding:3px 7px 3px 5px}.pz{font-size:9px}}
+.pz s{color:var(--mut);text-decoration-color:#ff3550;font-weight:600}
+.price.promo span,.pi__price.promo span{color:#fff}
+.price em,.pi__price em{order:0}
