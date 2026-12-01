@@ -94,12 +94,13 @@ function rodape() {
   <div class="ft__b"><span>© ${new Date().getFullYear()} ${esc(LOJA)} Suplementos</span><span>Suplementos alimentares não substituem uma alimentação equilibrada.</span></div>
 </div></footer>
 <aside class="cart" aria-label="Carrinho"><div class="cart__bg"></div><div class="cart__p">
-  <div class="cart__h"><h3>Carrinho</h3><button class="ib" data-close aria-label="Fechar carrinho">${ic.x}</button></div>
+  <div class="cart__h"><div><h3>Seu carrinho</h3><small class="cart__n">0 itens</small></div><button class="ib" data-close aria-label="Fechar carrinho">${ic.x}</button></div>
   <div class="cart__l"></div>
   <div class="cart__f">
+    <div class="cart__sub"><span>Subtotal</span><span class="cart__subv">R$ 0,00</span></div>
     <div class="cart__tot"><span>Total</span><b>R$ 0,00</b></div>
     ${dados.whatsapp
-      ? `<a class="btn" id="finalizar" target="_blank" rel="noopener" aria-disabled="true">${ic.zap} Finalizar pelo WhatsApp</a>`
+      ? `<a class="btn btn--zap" id="finalizar" target="_blank" rel="noopener" aria-disabled="true">${ic.zap} Finalizar pelo WhatsApp</a><p class="note">Seu pedido vai pronto para o WhatsApp${atend.nome ? ' do ' + esc(atend.nome) : ''}.</p>`
       : `<a class="btn" id="finalizar" aria-disabled="true">Finalizar pedido</a><p class="note">Pedido online em breve.</p>`}
     <button class="btn btn--ghost" data-close>Continuar comprando</button>
   </div>
@@ -316,13 +317,24 @@ produtos.forEach((p, i) => {
   const sabores = p.sabores ? p.sabores.split(/,\s*/) : [];
   const temVD = (d.tabela || []).some((r) => r[2]);
   const ehNutri = !d.tabelaTitulo;
-  const linhas = (d.tabela || []).map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td>${temVD ? `<td>${esc(r[2])}</td>` : ''}</tr>`).join('');
-  const tabela = `<table class="nt">
-  <caption>${esc(d.tabelaTitulo || 'Informação nutricional')}${d.porcao ? ` · porção de ${esc(d.porcao)}` : ''}</caption>
+  const pct = (v) => { const n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? null : Math.min(100, n); };
+  const linhas = (d.tabela || []).map((r) => {
+    const v = pct(r[2]);
+    return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td>${temVD ? `<td class="vd">${v === null ? '<em>—</em>' : `<span class="vd__bar"><i style="--v:${v}%"></i></span><b>${esc(r[2])}</b>`}</td>` : ''}</tr>`;
+  }).join('');
+  const tabela = `<div class="lbl">
+  <div class="lbl__h"><b>${esc(d.tabelaTitulo || 'Informação nutricional')}</b>${d.porcao ? `<span>Porção de ${esc(d.porcao)}</span>` : ''}</div>
+  <table class="nt">
   <thead><tr><th>${ehNutri ? 'Quantidade por porção' : 'Item'}</th><th>${ehNutri ? 'Valor' : 'Detalhe'}</th>${temVD ? '<th>%VD*</th>' : ''}</tr></thead>
   <tbody>${linhas}</tbody>
-  ${ehNutri && temVD ? `<tfoot><tr><td colspan="3">*% Valores Diários com base em uma dieta de 2.000 kcal. ** VD não estabelecido.</td></tr></tfoot>` : ''}
-</table>${ehNutri ? '<p class="ref">Valores de referência. Confira sempre o rótulo do produto.</p>' : ''}`;
+  </table>
+  ${ehNutri && temVD ? `<p class="lbl__f">*% Valores Diários com base em uma dieta de 2.000 kcal. Seus valores podem ser maiores ou menores. — VD não estabelecido.</p>` : ''}
+</div>${ehNutri ? '<p class="ref">Valores de referência. Confira sempre o rótulo do produto.</p>' : ''}`;
+  const stats = (d.tabela || []).slice(0, 3).map((r) => {
+    const v = pct(r[2]);
+    return `<div class="st"><span class="st__ring" style="--v:${v === null ? 0 : v}"><b>${v === null ? '—' : esc(r[2])}</b></span><div><strong>${esc(r[1])}</strong><small>${esc(r[0])}</small></div></div>`;
+  }).join('');
+  const icBen = [ic.raio, ic.escudo, ic.alvo, ic.tabela];
   const rel = produtos.filter((x) => x.categoria === p.categoria && x !== p).concat(produtos.filter((x) => x.categoria !== p.categoria)).slice(0, 4);
   const ant = produtos[(i - 1 + produtos.length) % produtos.length], prox = produtos[(i + 1) % produtos.length];
   const fatos = [[p.tamanho, 'Embalagem'], [d.porcao ? d.porcao.replace(/\s*\(.*\)/, '') : p.categoria, d.porcao ? 'Porção' : 'Categoria'], [p.marca, 'Marca']];
@@ -335,9 +347,13 @@ ${topo('')}
     <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/produtos/#cat-${p.cat}">${esc(p.categoria)}</a><span>/</span><b>${esc(p.nome)}</b></nav>
     <div class="pdp__g">
       <div class="stage">
-        <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}<span class="stage__ring" aria-hidden="true"></span></div>
-        <div class="stage__floor" aria-hidden="true"></div>
-        <p class="stage__hint">Passe o mouse para girar</p>
+        <div class="stage__c">${p.img ? `<img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome + ' ' + p.tamanho)}" width="800" height="800">` : `<span class="card__ph">${esc(p.marca)}</span>`}
+          <span class="stage__tag">${esc(p.categoria)}</span><span class="stage__tag stage__tag--r">${esc(p.tamanho)}</span></div>
+        <ul class="stage__info">
+          <li>${ic.raio}<span><b>Tele-entrega</b>Gramado e Canela</span></li>
+          <li>${ic.zap}<span><b>Pedido rápido</b>Pelo WhatsApp</span></li>
+          <li>${ic.tabela}<span><b>Tudo explicado</b>Tabela e modo de uso</span></li>
+        </ul>
       </div>
       <div class="pi">
         <p class="pi__br">${esc(p.marca)}<span class="pill">${esc(p.categoria)}</span><span class="pill">${esc(p.tamanho)}</span></p>
@@ -362,11 +378,12 @@ ${topo('')}
       </div>
       <div class="panel" role="tabpanel" id="t1" aria-labelledby="b1">
         <div><h3>O que é</h3><p>${esc(d.resumo || p.info)}</p>${d.objetivo ? `<p><b>Indicado para:</b> ${esc(d.objetivo).toLowerCase()}.</p>` : ''}${d.composicao ? `<p><b>Composição:</b> ${esc(d.composicao)}</p>` : ''}</div>
-        <div><h3>Destaques</h3><ul class="ben">${(d.beneficios || []).map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div>
+        <div><h3>Destaques</h3><ul class="dq">${(d.beneficios || []).map((b, k) => `<li style="--k:${k}"><span class="dq__ic">${icBen[k % icBen.length]}</span><b>${esc(b)}</b></li>`).join('')}</ul></div>
       </div>
       <div class="panel" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
         <div>${tabela}</div>
-        <div><h3>${ehNutri ? 'Por porção' : 'Detalhes'}</h3><ul class="ben">${(d.tabela || []).slice(0, 4).map((r) => `<li>${esc(r[1])} · ${esc(r[0])}</li>`).join('')}</ul></div>
+        <div><h3>${ehNutri ? 'Por porção' : 'Detalhes'}</h3>${ehNutri ? `<div class="sts">${stats}</div>` : `<ul class="dq">${(d.tabela || []).map((r, k) => `<li style="--k:${k}"><span class="dq__ic">${icBen[k % icBen.length]}</span><b>${esc(r[1])}<small>${esc(r[0])}</small></b></li>`).join('')}</ul>`}
+          ${d.objetivo ? `<div class="pi__goal">${ic.alvo}<div><small>Ideal para</small><b>${esc(d.objetivo)}</b></div></div>` : ''}</div>
       </div>
       <div class="panel" role="tabpanel" id="t3" aria-labelledby="b3" hidden>
         <div><h3>Como usar</h3><ol class="steps">${passos.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>

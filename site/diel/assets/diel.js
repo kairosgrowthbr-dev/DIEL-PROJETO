@@ -143,7 +143,6 @@
   }
   $$('.card').forEach(function (c) { tilt(c, $('.card__in', c), 9); });
   $$('.tile').forEach(function (c) { tilt(c, $('.tile__in', c), 7); });
-  var st = $('.stage'); if (st) tilt(st, $('.stage__c', st), 16);
   var rw = $('.ring-wrap'); if (rw) tilt(rw, $('.ring', rw), 12);
 
   /* ---------- revelar ao rolar ---------- */
@@ -267,16 +266,24 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { abreCarrinho(false); abreMenu(false); if (window.__wzFecha) window.__wzFecha(); } });
 
+  var novoItem = '';
   function desenha() {
     var c = le(), n = 0, tot = 0;
     c.forEach(function (it) { n += it.qtd; tot += it.qtd * it.preco; });
     $$('.ct').forEach(function (b) { b.textContent = n; b.classList.toggle('on', n > 0); });
     if (!cart) return;
+    var lixo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
     $('.cart__l', cart).innerHTML = c.length ? c.map(function (it, i) {
-      return '<div class="ci"><img src="' + it.img + '" alt=""><div><b>' + it.nome + '</b><small>' + it.marca + (it.sabor ? ' · ' + it.sabor : '') + '</small>' +
+      return '<div class="ci' + (novoItem === it.slug + '|' + it.sabor ? ' novo' : '') + '"><a href="/produto/' + it.slug + '/" class="ci__img"><img src="' + it.img + '" alt=""></a>' +
+        '<div class="ci__tx"><small>' + it.marca + '</small><b>' + it.nome + '</b>' + (it.sabor ? '<span class="ci__sab">' + it.sabor + '</span>' : '') +
         '<span class="q"><button data-i="' + i + '" data-a="-" aria-label="Diminuir">−</button><span>' + it.qtd + '</span><button data-i="' + i + '" data-a="+" aria-label="Aumentar">+</button></span></div>' +
-        '<div><span class="pr">' + brl(it.qtd * it.preco) + '</span><button class="rm" data-i="' + i + '" data-a="x">remover</button></div></div>';
-    }).join('') : '<p class="cart__e">Seu carrinho está vazio.<br>Escolha seus suplementos nos produtos.</p>';
+        '<div class="ci__r"><button class="rm" data-i="' + i + '" data-a="x" aria-label="Remover">' + lixo + '</button><span class="pr">' + brl(it.qtd * it.preco) + '</span>' +
+        (it.qtd > 1 ? '<small class="un">' + brl(it.preco) + ' cada</small>' : '') + '</div></div>';
+    }).join('') : '<div class="cart__e"><span class="cart__eic">' + ($('[data-cart] svg') ? $('[data-cart] svg').outerHTML : '') + '</span><b>Seu carrinho está vazio</b><p>Escolha seus suplementos e eles aparecem aqui.</p><a class="btn btn--ghost btn--sm" href="/produtos/">Ver produtos</a></div>';
+    novoItem = '';
+    cart.classList.toggle('vazio', !c.length);
+    var cn = $('.cart__n', cart); if (cn) cn.textContent = n + (n === 1 ? ' item' : ' itens');
+    var sv = $('.cart__subv', cart); if (sv) sv.textContent = brl(tot);
     $('.cart__tot b', cart).textContent = brl(tot);
     var fin = $('#finalizar', cart);
     if (fin) {
@@ -443,9 +450,10 @@
       var p = D.produto, c = le();
       var ex = c.find(function (it) { return it.slug === p.slug && it.sabor === sabor; });
       if (ex) ex.qtd += q; else c.push({ slug: p.slug, nome: p.nome, marca: p.marca, preco: p.preco, img: p.img, sabor: sabor, qtd: q });
+      novoItem = p.slug + '|' + sabor;
       grava(c);
       $$('[data-cart]').forEach(function (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
-      avisa('Adicionado ao carrinho ✓');
+      abreCarrinho(true);
     });
     var tabs = $$('.tab'), panels = $$('.panel');
     tabs.forEach(function (t, i) {
