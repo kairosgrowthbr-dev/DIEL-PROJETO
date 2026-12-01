@@ -374,6 +374,7 @@
       if (v) { inicia(); setTimeout(function () { $('.wz__f input', wz).focus({ preventScroll: true }); }, 400); }
     }
     window.__wzFecha = function () { if (aberto) abre(false); };
+    $$('[data-wz-open]').forEach(function (b) { b.addEventListener('click', function () { abre(true); }); });
     $('.wz__btn', wz).addEventListener('click', function () { abre(!aberto); });
     $('.wz__x', wz).addEventListener('click', function () { abre(false); });
     peek.addEventListener('click', function (e) { if (e.target.closest('button')) { peek.classList.remove('on'); e.stopPropagation(); return; } abre(true); });
@@ -389,6 +390,43 @@
       if (!visto) { peek.classList.add('on'); try { sessionStorage.setItem('wz-visto', '1'); } catch (e) {} setTimeout(function () { peek.classList.remove('on'); }, 9000); }
     }, P ? 4500 : 6000);
   }
+
+  /* ---------- bento "por que": luz no cursor, números contando, abas de objetivo ---------- */
+  $$('.bx').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    });
+  });
+  var scan = $('.scan');
+  if (scan) {
+    var conta = function () {
+      $$('b[data-n]', scan).forEach(function (el) {
+        var alvo = parseFloat(el.dataset.n), dec = +el.dataset.d, t0 = performance.now();
+        (function f(t) {
+          var k = Math.min(1, (t - t0) / 1300), v = alvo * (1 - Math.pow(1 - k, 3));
+          el.textContent = dec ? v.toFixed(1).replace('.', ',') : Math.round(v);
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      });
+    };
+    if ('IntersectionObserver' in window && !reduz) {
+      var ios = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { conta(); ios.disconnect(); } }, { threshold: 0.4 });
+      ios.observe(scan);
+    } else conta();
+  }
+  $$('.obj').forEach(function (o) {
+    var bs = $$('.obj__tabs button', o), ps = $$('.obj__p', o), auto = 0;
+    function vai(i) {
+      bs.forEach(function (b, j) { b.setAttribute('aria-selected', i === j); });
+      ps.forEach(function (p, j) { p.classList.toggle('on', i === j); });
+    }
+    bs.forEach(function (b, i) { b.addEventListener('click', function () { clearInterval(auto); vai(i); }); });
+    // troca sozinho enquanto ninguém mexe
+    var atual = 0;
+    if (!reduz) auto = setInterval(function () { if (document.hidden) return; atual = (atual + 1) % bs.length; vai(atual); }, 4500);
+    o.addEventListener('pointerenter', function () { clearInterval(auto); });
+  });
 
   /* ---------- página de produto ---------- */
   var pi = $('.pi');

@@ -113,7 +113,8 @@ ${zap ? `<div class="wz">
     <form class="wz__f"><input type="text" placeholder="Digite uma mensagem" aria-label="Mensagem" autocomplete="off"><button type="submit" aria-label="Enviar">${ic.enviar}</button></form>
   </div>
   <div class="wz__peek" role="button" tabindex="0"><b>${esc(atend.nome)} · ${esc(LOJA)}</b><span></span><button type="button" aria-label="Dispensar">×</button></div>
-  <button class="wz__btn" aria-label="Conversar com ${esc(atend.nome)} no WhatsApp"><img src="${atend.foto}" alt="" width="66" height="66"><span class="wz__ico">${ic.zap}</span><span class="wz__n">1</span></button>
+  <button class="wz__btn" aria-label="Conversar com ${esc(atend.nome)} no WhatsApp">${ic.zap}<span class="wz__n">1</span></button>
+  <span class="wz__ico" hidden>${ic.zap}</span>
 </div>` : ''}`;
 }
 
@@ -183,6 +184,17 @@ const tiles = cats.map((c, i) => {
   </div></a>`;
 }).join('');
 
+const porId = (id) => produtos.find((p) => p.id === id && p.img);
+const fan = ['03-whey-hd-blackskull', '08-crack-demons', '05-dark-mass', '01-whey-max', '06-thermo-flame'].map(porId).filter(Boolean)
+  .map((p, i, a) => `<span class="fan__it" style="--i:${i - (a.length - 1) / 2};--ay:${Math.abs(i - (a.length - 1) / 2)};--z:${a.length - Math.abs(i - (a.length - 1) / 2) * 2}"><img src="${p.img}" alt="" loading="lazy" width="800" height="800"></span>`).join('');
+const wheyRef = porId('01-whey-max') || produtos.find((p) => p.img && p.detalhe && p.detalhe.tabela);
+const objetivos = [
+  { nome: 'Ganhar massa', cat: 'whey-protein', frase: 'Ver whey e hipercalóricos', ids: ['01-whey-max', '04-mass-titanium', '10-creatina-max'] },
+  { nome: 'Energia', cat: 'pre-treino', frase: 'Ver pré-treinos', ids: ['08-crack-demons', '09-horus-max', '07-cafeina-oficialfarma'] },
+  { nome: 'Definição', cat: 'termogenico', frase: 'Ver termogênicos', ids: ['06-thermo-flame', '03-whey-hd-blackskull', '07-cafeina-oficialfarma'] },
+  { nome: 'Saúde', cat: 'saude-e-vitaminas', frase: 'Ver saúde e vitaminas', ids: ['21-omega3-oficialfarma', '24-vitaminas-oficialfarma', '14-colageno-darklab'] }
+].map((o) => ({ ...o, itens: o.ids.map(porId).filter(Boolean) }));
+
 const home = `${head(`${LOJA} Suplementos`, dados.subtitulo)}
 ${topo('home')}
 <main>
@@ -199,16 +211,50 @@ ${topo('home')}
   <div class="ring-wrap" aria-label="Produtos em destaque"><div class="ring" style="--n:${destaque.length}">${anel}</div><div class="ring__floor"></div><canvas class="raios" aria-hidden="true"></canvas></div>
 </div></section>
 
-<section class="why"><div class="wrap why__g">
-  <div class="why__it rv">${ic.escudo}<b>Marcas originais</b><p>${esc(marcas.slice(0, 4).join(', '))} e mais.</p></div>
-  <div class="why__it rv">${ic.tabela}<b>Tudo explicado</b><p>Tabela nutricional, objetivo e modo de uso em cada produto.</p></div>
-  <div class="why__it rv">${ic.raio}<b>Para cada objetivo</b><p>Ganho de massa, energia, definição, saúde e recuperação.</p></div>
+<section class="why"><div class="wrap">
+  <div class="sec-h"><div><p class="eyebrow">Por que ${esc(LOJA)}</p><h2 class="h3d h3d--md">Mais que suplemento. <span>Orientação.</span></h2></div></div>
+  <div class="bento">
+    <article class="bx bx--marcas rv">
+      <div class="bx__tx"><span class="bx__ic">${ic.escudo}</span><h3>Marcas originais</h3><p>${esc(marcas.slice(0, 4).join(', '))} e mais. As marcas que dominam as academias, num só lugar.</p>
+        <ul class="bx__chips">${marcas.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></div>
+      <div class="fan" aria-hidden="true">${fan}</div>
+    </article>
+    <article class="bx bx--tabela rv">
+      <div class="bx__tx"><span class="bx__ic">${ic.tabela}</span><h3>Tudo explicado</h3><p>Cada produto com tabela nutricional, objetivo e modo de uso. Você sabe exatamente o que está tomando.</p>
+        <a class="bx__lk" href="/produto/${wheyRef.slug}/">Ver a tabela completa ${ic.seta}</a></div>
+      <div class="scan">
+        <div class="scan__h"><img src="${wheyRef.img}" alt="" width="800" height="800"><div><small>${esc(wheyRef.marca)}</small><b>${esc(wheyRef.nome)}</b><span>Porção de ${esc(wheyRef.detalhe.porcao)}</span></div></div>
+        <table class="scan__t">${wheyRef.detalhe.tabela.map((r) => { const n = parseFloat(String(r[1]).replace(',', '.')); const un = String(r[1]).replace(/^[\d.,]+\s*/, ''); return `<tr><td>${esc(r[0])}</td><td><b data-n="${n}" data-d="${String(r[1]).includes(',') ? 1 : 0}">0</b>${esc(un ? (un.startsWith('k') ? ' ' + un : un) : '')}</td><td>${esc(r[2])}</td></tr>`; }).join('')}</table>
+        <span class="scan__laser" aria-hidden="true"></span>
+      </div>
+    </article>
+    <article class="bx bx--obj rv">
+      <div class="bx__tx"><span class="bx__ic">${ic.raio}</span><h3>Para cada objetivo</h3><p>Escolha o seu e veja o que combina com ele.</p></div>
+      <div class="obj">
+        <div class="obj__tabs" role="tablist">${objetivos.map((o, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-o="${i}">${esc(o.nome)}</button>`).join('')}</div>
+        ${objetivos.map((o, i) => `<div class="obj__p${i === 0 ? ' on' : ''}" data-o="${i}">
+          <div class="obj__cards">${o.itens.map((p, k) => `<a class="obj__c" href="/produto/${p.slug}/" style="--k:${k}"><img src="${p.img}" alt="${esc(p.marca + ' ' + p.nome)}" loading="lazy" width="800" height="800"><span>${esc(p.nome)}</span></a>`).join('')}</div>
+          <a class="bx__lk" href="/produtos/#cat-${o.cat}">${esc(o.frase)} ${ic.seta}</a>
+        </div>`).join('')}
+      </div>
+    </article>
+  </div>
 </div></section>
 
 <section class="cats" id="categorias"><div class="wrap">
   <div class="sec-h"><div><p class="eyebrow">Categorias</p><h2 class="h3d h3d--md">Escolha o seu objetivo</h2></div><a class="btn btn--ghost btn--sm" href="/produtos/">Ver tudo ${ic.seta}</a></div>
   <div class="tiles">${tiles}</div>
 </div></section>
+
+${zap && atend.foto ? `<section class="ceo"><div class="wrap ceo__g">
+  <div class="ceo__foto rv"><div class="ceo__frame"><img src="${atend.foto}" alt="${esc(atend.nome)}, ${esc(atend.cargo || 'CEO')} da ${esc(LOJA)}" loading="lazy" width="314" height="381"><span class="ceo__on"><i></i> online agora</span></div><div class="ceo__ring" aria-hidden="true"></div></div>
+  <div class="ceo__tx">
+    <p class="eyebrow rv">${esc(atend.cargo || 'CEO')} da ${esc(LOJA)}</p>
+    <h2 class="h3d h3d--md rv">Fale direto com o <em>${esc(atend.nome)}</em>.</h2>
+    <p class="lead rv">Ficou na dúvida entre um whey e outro? Não sabe qual pré-treino aguenta? Chama o ${esc(atend.nome)}: ele te responde no WhatsApp e monta com você o stack certo para o seu objetivo.</p>
+    <div class="cta rv"><button type="button" class="btn" data-wz-open>${ic.zap} Conversar com o ${esc(atend.nome)} agora</button><a class="btn btn--ghost" href="/produtos/">Ver produtos</a></div>
+  </div>
+</div></section>` : ''}
 
 <section class="band"><div class="wrap band__in rv">
   <div><h2 class="h3d h3d--md">Pronto para evoluir?</h2><p>${produtos.length} produtos separados por categoria, com preço e detalhes.</p></div>
