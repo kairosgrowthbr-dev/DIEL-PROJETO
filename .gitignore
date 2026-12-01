@@ -5,3 +5,7 @@ Thumbs.db
 .env
 .claude/settings.local.json
 .sync.log
+
+# Fica só no Mac até o usuário decidir (repo é público)
+catalogodiel/
+/berzerk.com.br/
