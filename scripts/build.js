@@ -99,6 +99,11 @@ function rodape() {
     <div><h4>Categorias</h4><ul>${cats.slice(2).map((c) => `<li><a href="/produtos/#cat-${slug(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
   </div>
   <div class="ft__b"><span>© ${new Date().getFullYear()} ${esc(LOJA)} Suplementos</span><span>Suplementos alimentares não substituem uma alimentação equilibrada.</span></div>
+  ${dados.credito ? `<a class="dev" href="${esc(dados.credito.url)}" target="_blank" rel="noopener">
+    <span class="dev__logo"><img src="${dados.credito.logo}" alt="" width="46" height="46" loading="lazy"><i aria-hidden="true"></i></span>
+    <span class="dev__tx"><small>Site feito e produzido por</small><b>${esc(dados.credito.nome)}</b></span>
+    <span class="dev__cta">Conhecer agora ${ic.seta}</span>
+  </a>` : ''}
 </div></footer>
 <aside class="cart" aria-label="Carrinho"><div class="cart__bg"></div><div class="cart__p">
   <div class="cart__h"><div><h3>Seu carrinho</h3><small class="cart__n">0 itens</small></div><button class="ib" data-close aria-label="Fechar carrinho">${ic.x}</button></div>

@@ -901,3 +901,21 @@ main{overflow-x:clip}
 .price .pz{white-space:nowrap;font-size:12px;letter-spacing:0;text-transform:none;margin-bottom:2px}
 .price .pz s{color:#9a9a9a}
 .price em{margin-left:0;margin-right:6px}
+
+/* ---------- Crédito: Dalas Marketing ---------- */
+.dev{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:16px;margin:26px auto 0;max-width:560px;padding:14px 16px 14px 14px;border-radius:18px;border:1px solid rgba(201,169,97,.28);
+  background:radial-gradient(260px 120px at 0% 50%,rgba(46,160,90,.16),transparent 70%),linear-gradient(135deg,#121212,#0a0a0a);transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.dev::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,236,190,.16) 48%,transparent 60%);transform:translateX(-120%);animation:devBrilho 5s ease-in-out infinite}
+@keyframes devBrilho{60%,100%{transform:translateX(120%)}}
+.dev:hover{transform:translateY(-3px);border-color:rgba(201,169,97,.6);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px rgba(46,160,90,.18)}
+.dev__logo{position:relative;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(circle at 40% 35%,#1c2a1f,#0b0f0c);border:1px solid rgba(255,255,255,.08)}
+.dev__logo img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(46,160,90,.45));transition:transform .5s var(--ease)}
+.dev:hover .dev__logo img{transform:rotate(-8deg) scale(1.08)}
+.dev__logo i{position:absolute;inset:-3px;border-radius:16px;border:1px dashed rgba(201,169,97,.4);animation:gira 18s linear infinite}
+.dev__tx{flex:1;min-width:0;line-height:1.2}
+.dev__tx small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.dev__tx b{display:block;margin-top:3px;font-family:var(--disp);font-size:18px;letter-spacing:.02em;background:linear-gradient(90deg,#e9e4d6,#c9a961 45%,#7bd59a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dev__cta{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(201,169,97,.12);border:1px solid rgba(201,169,97,.35);color:#e9dcb8;font-size:13px;font-weight:700;transition:background .25s,gap .3s var(--ease)}
+.dev__cta svg{width:15px;height:15px}
+.dev:hover .dev__cta{background:rgba(201,169,97,.22);gap:10px}
+@media(max-width:600px){.dev{flex-wrap:wrap}.dev__cta{width:100%;justify-content:center}}

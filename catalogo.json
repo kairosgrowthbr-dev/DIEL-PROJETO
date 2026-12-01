@@ -4,6 +4,7 @@
   "titulo": "Suplementos",
   "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
   "whatsapp": "+55 54 98101-1660",
+  "credito": { "nome": "Dalas Marketing", "logo": "/assets/dalas-asa.webp", "url": "https://kairosgrowthbr-dev.github.io/Dallas/" },
   "atendente": {
     "nome": "Diel",
     "cargo": "CEO",
