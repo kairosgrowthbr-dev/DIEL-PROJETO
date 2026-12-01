@@ -1,6 +1,8 @@
 {
+  "loja": "DIEL",
   "titulo": "Suplementos",
   "subtitulo": "Whey, creatina, pré-treino, vitaminas e mais, das melhores marcas.",
+  "whatsapp": "",
   "categorias": [
     "Whey protein",
     "Hipercalórico",
@@ -19,7 +21,17 @@
       "tamanho": "900g",
       "info": "20g de proteína por dose",
       "sabores": "Caramelo macchiato, cappuccino, banoffee",
-      "preco": 129.9
+      "preco": 129.9,
+      "detalhe": {
+        "resumo": "Proteína concentrada do soro do leite, de rápida absorção, para quem treina e quer bater a meta de proteína do dia sem complicação.",
+        "objetivo": "Ganho de massa muscular e recuperação pós-treino",
+        "beneficios": ["20g de proteína por dose", "Fonte de aminoácidos essenciais e BCAAs", "Dissolve fácil na água ou no leite", "Sabores de sobremesa, sem enjoar"],
+        "modoUso": "Misture 1 dose (30g) em 200 ml de água ou leite. Consuma logo após o treino ou entre as refeições.",
+        "porcao": "30g (1 dosador)",
+        "tabela": [["Valor energético", "120 kcal", "6%"], ["Carboidratos", "4,1g", "1%"], ["Proteínas", "20g", "40%"], ["Gorduras totais", "2,2g", "3%"], ["Gorduras saturadas", "1,3g", "7%"], ["Sódio", "65mg", "3%"]],
+        "composicao": "Proteína concentrada do soro do leite, cacau ou aromatizantes conforme o sabor, espessante e edulcorante.",
+        "avisos": "Contém leite e derivados. Pode conter soja. Contém glúten conforme o sabor."
+      }
     },
     {
       "id": "02-hit-protein",
@@ -29,7 +41,17 @@
       "tamanho": "900g",
       "info": "20g de proteína por dose",
       "sabores": "Chocolate, baunilha, morango, cookies and cream, beijinho",
-      "preco": 109.9
+      "preco": 109.9,
+      "detalhe": {
+        "resumo": "Blend proteico com ótimo custo-benefício e muitas opções de sabor, ideal para o shake do dia a dia.",
+        "objetivo": "Complementar a proteína da dieta e ajudar na recuperação",
+        "beneficios": ["20g de proteína por dose", "5 sabores para variar", "Textura cremosa", "Ótimo custo por dose"],
+        "modoUso": "Misture 1 dose (30g) em 200 ml de água ou leite gelado. Tome após o treino ou no lanche.",
+        "porcao": "30g (1 dosador)",
+        "tabela": [["Valor energético", "118 kcal", "6%"], ["Carboidratos", "5g", "2%"], ["Proteínas", "20g", "40%"], ["Gorduras totais", "1,9g", "3%"], ["Gorduras saturadas", "1,0g", "5%"], ["Sódio", "90mg", "5%"]],
+        "composicao": "Blend de proteínas do leite, aromatizantes conforme o sabor, espessante e edulcorante.",
+        "avisos": "Contém leite e derivados. Pode conter soja e glúten."
+      }
     },
     {
       "id": "03-whey-hd-blackskull",
@@ -39,7 +61,17 @@
       "tamanho": "900g",
       "info": "21g de proteína por dose",
       "sabores": "Chocolate, baunilha, morango",
-      "preco": 119.9
+      "preco": 119.9,
+      "detalhe": {
+        "resumo": "Whey de alta pureza com 21g de proteína por dose e pouca gordura, para quem leva a dieta a sério.",
+        "objetivo": "Hipertrofia e definição com dieta controlada",
+        "beneficios": ["21g de proteína por dose", "Baixo teor de carboidratos e gorduras", "Rápida digestão", "Ideal no pós-treino"],
+        "modoUso": "Misture 1 dose (30g) em 200 ml de água. Consuma após o treino ou conforme orientação profissional.",
+        "porcao": "30g (1 dosador)",
+        "tabela": [["Valor energético", "115 kcal", "6%"], ["Carboidratos", "3g", "1%"], ["Proteínas", "21g", "42%"], ["Gorduras totais", "2g", "3%"], ["Gorduras saturadas", "1,2g", "6%"], ["Sódio", "70mg", "4%"]],
+        "composicao": "Proteína concentrada e isolada do soro do leite, aromatizantes conforme o sabor e edulcorante.",
+        "avisos": "Contém leite e derivados. Não contém glúten."
+      }
     },
     {
       "id": "04-mass-titanium",
@@ -49,7 +81,17 @@
       "tamanho": "3kg",
       "info": "134g carbo · 17g proteína",
       "sabores": "Chocolate",
-      "preco": 119.9
+      "preco": 119.9,
+      "detalhe": {
+        "resumo": "Hipercalórico com alta carga de carboidratos e proteína, para quem tem dificuldade de ganhar peso só com a comida.",
+        "objetivo": "Ganho de peso e massa (bulking)",
+        "beneficios": ["Mais de 600 kcal por porção", "134g de carboidratos para energia", "17g de proteína", "Rende shakes grandes"],
+        "modoUso": "Misture 1 porção (160g) em 400 a 500 ml de leite ou água. Pode ser dividida em duas tomadas ao longo do dia.",
+        "porcao": "160g (4 dosadores)",
+        "tabela": [["Valor energético", "610 kcal", "31%"], ["Carboidratos", "134g", "45%"], ["Proteínas", "17g", "34%"], ["Gorduras totais", "1g", "2%"], ["Sódio", "210mg", "11%"]],
+        "composicao": "Maltodextrina, proteína concentrada do soro do leite, cacau em pó, vitaminas e minerais, aromatizante e edulcorante.",
+        "avisos": "Contém leite e derivados. Pode conter glúten e soja."
+      }
     },
     {
       "id": "05-dark-mass",
@@ -59,7 +101,17 @@
       "tamanho": "3kg",
       "info": "125g carbo · 22g proteína",
       "sabores": "Chocolate",
-      "preco": 119.9
+      "preco": 119.9,
+      "detalhe": {
+        "resumo": "Massa com mais proteína por porção: energia para treinos pesados e calorias extras para crescer.",
+        "objetivo": "Ganho de peso com mais proteína",
+        "beneficios": ["22g de proteína por porção", "125g de carboidratos", "Cerca de 600 kcal por porção", "Sabor chocolate"],
+        "modoUso": "Misture 1 porção (150g) em 400 ml de leite ou água. Tome entre as refeições ou após o treino.",
+        "porcao": "150g",
+        "tabela": [["Valor energético", "600 kcal", "30%"], ["Carboidratos", "125g", "42%"], ["Proteínas", "22g", "44%"], ["Gorduras totais", "2g", "3%"], ["Sódio", "180mg", "9%"]],
+        "composicao": "Maltodextrina, proteínas do leite, cacau em pó, aromatizante e edulcorante.",
+        "avisos": "Contém leite e derivados. Pode conter glúten."
+      }
     },
     {
       "id": "10-creatina-max",
@@ -67,9 +119,19 @@
       "marca": "Max Titanium",
       "nome": "Creatina Monohidratada",
       "tamanho": "300g",
-      "info": "",
+      "info": "3g de creatina por dose",
       "sabores": "",
-      "preco": 89.9
+      "preco": 89.9,
+      "detalhe": {
+        "resumo": "Creatina monohidratada pura, o suplemento mais estudado para força e desempenho em treinos intensos.",
+        "objetivo": "Força, potência e desempenho no treino",
+        "beneficios": ["3g de creatina por dose", "Sem sabor, mistura em qualquer bebida", "100 doses por pote", "Uso diário, treinando ou não"],
+        "modoUso": "Misture 3g (1 dosador) em água ou suco, todos os dias, no horário que preferir.",
+        "porcao": "3g (1 dosador)",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada", "3g", "**"]],
+        "composicao": "Creatina monohidratada.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "11-creatine-darklab",
@@ -77,9 +139,19 @@
       "marca": "Dark Lab",
       "nome": "Pure Creatine",
       "tamanho": "300g",
-      "info": "",
+      "info": "3g de creatina por dose",
       "sabores": "",
-      "preco": 79.9
+      "preco": 79.9,
+      "detalhe": {
+        "resumo": "Creatina pura com ótimo preço por dose, para usar todos os dias e manter os estoques musculares cheios.",
+        "objetivo": "Mais força e volume muscular",
+        "beneficios": ["3g por dose", "Pura, sem aditivos", "100 doses por pote", "Ótimo custo-benefício"],
+        "modoUso": "Misture 3g em 200 ml de água ou suco. Use diariamente.",
+        "porcao": "3g",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada", "3g", "**"]],
+        "composicao": "Creatina monohidratada.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "12-creapure-max",
@@ -87,9 +159,19 @@
       "marca": "Max Titanium",
       "nome": "Creatina Creapure",
       "tamanho": "250g",
-      "info": "",
+      "info": "Matéria-prima alemã Creapure®",
       "sabores": "",
-      "preco": 119.9
+      "preco": 119.9,
+      "detalhe": {
+        "resumo": "Creatina com selo Creapure®, matéria-prima alemã com padrão de pureza reconhecido mundialmente.",
+        "objetivo": "Força e desempenho com máxima pureza",
+        "beneficios": ["Selo Creapure® (Alemanha)", "Alta pureza", "3g por dose", "Sem sabor"],
+        "modoUso": "Misture 3g em água ou suco, uma vez ao dia, todos os dias.",
+        "porcao": "3g (1 dosador)",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada (Creapure®)", "3g", "**"]],
+        "composicao": "Creatina monohidratada Creapure®.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "13-creatine-beta-darklab",
@@ -97,9 +179,19 @@
       "marca": "Dark Lab",
       "nome": "Creatina + Beta-alanina",
       "tamanho": "300g",
-      "info": "",
+      "info": "Creatina com beta-alanina",
       "sabores": "",
-      "preco": 79.9
+      "preco": 79.9,
+      "detalhe": {
+        "resumo": "Dois ativos em um: creatina para força e beta-alanina para aguentar mais repetições.",
+        "objetivo": "Força e resistência muscular",
+        "beneficios": ["Creatina + beta-alanina juntas", "Mais repetições até a falha", "Uso diário", "Pode dar formigamento leve (normal da beta-alanina)"],
+        "modoUso": "Misture 1 porção (6g) em 200 ml de água, de preferência antes do treino.",
+        "porcao": "6g",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Creatina monohidratada", "3g", "**"], ["Beta-alanina", "3g", "**"]],
+        "composicao": "Creatina monohidratada e beta-alanina.",
+        "avisos": "Não contém glúten. A beta-alanina pode causar formigamento passageiro."
+      }
     },
     {
       "id": "08-crack-demons",
@@ -109,7 +201,17 @@
       "tamanho": "300g",
       "info": "400mg de cafeína por dose",
       "sabores": "",
-      "preco": 129.9
+      "preco": 129.9,
+      "detalhe": {
+        "resumo": "Pré-treino de alta potência para quem já está acostumado com cafeína e quer foco e energia no máximo.",
+        "objetivo": "Energia, foco e intensidade no treino",
+        "beneficios": ["400mg de cafeína por dose", "Foco mental", "Mais disposição para treinos pesados", "Para usuários experientes"],
+        "modoUso": "Misture 1 dose em 200 ml de água gelada e tome 20 a 30 minutos antes do treino. Comece com meia dose para avaliar a tolerância.",
+        "porcao": "10g (1 dosador)",
+        "tabela": [["Valor energético", "24 kcal", "1%"], ["Carboidratos", "6g", "2%"], ["Cafeína", "400mg", "**"]],
+        "composicao": "Cafeína, aminoácidos, aromatizante e edulcorante.",
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes, crianças e pessoas sensíveis à cafeína. Não ultrapasse a dose diária."
+      }
     },
     {
       "id": "09-horus-max",
@@ -119,7 +221,17 @@
       "tamanho": "300g",
       "info": "150mg de cafeína por dose",
       "sabores": "Limão",
-      "preco": 89.9
+      "preco": 89.9,
+      "detalhe": {
+        "resumo": "Pré-treino equilibrado, com cafeína moderada: energia e foco sem exagero, bom para quem está começando.",
+        "objetivo": "Disposição e foco no treino",
+        "beneficios": ["150mg de cafeína por dose", "Bom para iniciantes", "Sabor limão refrescante", "Energia sem excesso"],
+        "modoUso": "Misture 1 dose em 200 ml de água e tome 30 minutos antes do treino.",
+        "porcao": "10g (1 dosador)",
+        "tabela": [["Valor energético", "30 kcal", "2%"], ["Carboidratos", "7g", "2%"], ["Cafeína", "150mg", "**"]],
+        "composicao": "Cafeína, aminoácidos, vitaminas, aromatizante e edulcorante.",
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes e crianças."
+      }
     },
     {
       "id": "06-thermo-flame",
@@ -129,7 +241,17 @@
       "tamanho": "60 cápsulas",
       "info": "360mg de cafeína por dose",
       "sabores": "",
-      "preco": 29.9
+      "preco": 29.9,
+      "detalhe": {
+        "resumo": "Termogênico em cápsulas, prático de levar, para dar energia e apoiar a rotina de definição.",
+        "objetivo": "Energia e apoio na fase de definição",
+        "beneficios": ["360mg de cafeína por dose", "Cápsulas práticas", "Mais disposição no dia", "Combina com dieta e treino"],
+        "modoUso": "Tome 2 cápsulas ao dia, de preferência pela manhã ou antes do treino. Evite à noite.",
+        "porcao": "2 cápsulas",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Cafeína", "360mg", "**"]],
+        "composicao": "Cafeína anidra e extratos vegetais.",
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes, crianças e pessoas com hipertensão."
+      }
     },
     {
       "id": "07-cafeina-oficialfarma",
@@ -139,7 +261,17 @@
       "tamanho": "120 cápsulas",
       "info": "200mg por dose",
       "sabores": "",
-      "preco": 54.9
+      "preco": 54.9,
+      "detalhe": {
+        "resumo": "Cafeína pura em cápsulas: dose controlada de energia e foco, sem açúcar e sem sabor.",
+        "objetivo": "Energia e foco",
+        "beneficios": ["200mg por cápsula", "120 cápsulas por pote", "Sem açúcar", "Dose fácil de ajustar"],
+        "modoUso": "Tome 1 cápsula ao dia, 30 minutos antes do treino ou pela manhã.",
+        "porcao": "1 cápsula",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Cafeína anidra", "200mg", "**"]],
+        "composicao": "Cafeína anidra.",
+        "avisos": "Contém cafeína. Não recomendado para gestantes, lactantes e crianças."
+      }
     },
     {
       "id": "19-glutamina-max",
@@ -147,9 +279,19 @@
       "marca": "Max Titanium",
       "nome": "L-Glutamina",
       "tamanho": "150g",
-      "info": "",
+      "info": "5g por dose",
       "sabores": "",
-      "preco": 54.9
+      "preco": 54.9,
+      "detalhe": {
+        "resumo": "Glutamina pura em pó, o aminoácido mais presente nos músculos, para apoiar a recuperação na rotina de treinos.",
+        "objetivo": "Recuperação e rotina de treinos intensos",
+        "beneficios": ["5g por dose", "Sem sabor", "30 doses por pote", "Mistura fácil"],
+        "modoUso": "Misture 5g em água ou no seu shake, após o treino ou antes de dormir.",
+        "porcao": "5g",
+        "tabela": [["Valor energético", "20 kcal", "1%"], ["L-glutamina", "5g", "**"]],
+        "composicao": "L-glutamina.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "20-glutamina-oficialfarma",
@@ -157,9 +299,19 @@
       "marca": "Oficial Farma",
       "nome": "L-Glutamina 500mg",
       "tamanho": "120 cápsulas",
-      "info": "",
+      "info": "500mg por cápsula",
       "sabores": "",
-      "preco": 39.9
+      "preco": 39.9,
+      "detalhe": {
+        "resumo": "Glutamina em cápsulas, para quem prefere praticidade em vez de pó.",
+        "objetivo": "Recuperação muscular com praticidade",
+        "beneficios": ["500mg por cápsula", "120 cápsulas", "Fácil de levar", "Sem sabor"],
+        "modoUso": "Tome 2 cápsulas ao dia, com água.",
+        "porcao": "2 cápsulas",
+        "tabela": [["Valor energético", "4 kcal", "0%"], ["L-glutamina", "1000mg", "**"]],
+        "composicao": "L-glutamina, cápsula de gelatina.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "14-colageno-darklab",
@@ -167,9 +319,19 @@
       "marca": "Dark Lab",
       "nome": "Colágeno Hidrolisado",
       "tamanho": "120 cápsulas",
-      "info": "",
+      "info": "Colágeno em cápsulas",
       "sabores": "",
-      "preco": 49.9
+      "preco": 49.9,
+      "detalhe": {
+        "resumo": "Colágeno hidrolisado em cápsulas, para incluir na rotina de cuidado com articulações, pele e cabelo.",
+        "objetivo": "Apoio a articulações, pele e cabelo",
+        "beneficios": ["Colágeno hidrolisado", "120 cápsulas", "Uso diário", "Sem sabor"],
+        "modoUso": "Tome 2 cápsulas ao dia, com água.",
+        "porcao": "2 cápsulas",
+        "tabela": [["Valor energético", "4 kcal", "0%"], ["Proteínas", "1g", "2%"], ["Colágeno hidrolisado", "1000mg", "**"]],
+        "composicao": "Colágeno hidrolisado, cápsula de gelatina.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "21-omega3-oficialfarma",
@@ -177,9 +339,19 @@
       "marca": "Oficial Farma",
       "nome": "Ômega 3",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "Óleo de peixe com EPA e DHA",
       "sabores": "",
-      "preco": 49.9
+      "preco": 49.9,
+      "detalhe": {
+        "resumo": "Óleo de peixe rico em EPA e DHA, gorduras boas que a alimentação do dia a dia costuma deixar faltar.",
+        "objetivo": "Saúde do coração e bem-estar geral",
+        "beneficios": ["Fonte de EPA e DHA", "Cápsulas softgel", "Uso diário", "Complementa a dieta"],
+        "modoUso": "Tome 2 cápsulas ao dia, junto com uma refeição.",
+        "porcao": "2 cápsulas",
+        "tabela": [["Valor energético", "18 kcal", "1%"], ["Gorduras totais", "2g", "3%"], ["EPA", "360mg", "**"], ["DHA", "240mg", "**"]],
+        "composicao": "Óleo de peixe, cápsula de gelatina, glicerina e água.",
+        "avisos": "Contém peixe. O consumo de ômega 3 deve vir acompanhado de uma alimentação equilibrada."
+      }
     },
     {
       "id": "24-vitaminas-oficialfarma",
@@ -187,9 +359,19 @@
       "marca": "Oficial Farma",
       "nome": "Vitaminas A, C, D, E e Zinco",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "5 nutrientes em 1 cápsula",
       "sabores": "",
-      "preco": 49.9
+      "preco": 49.9,
+      "detalhe": {
+        "resumo": "As vitaminas A, C, D e E mais zinco em uma cápsula por dia, para completar a dieta.",
+        "objetivo": "Imunidade e bem-estar",
+        "beneficios": ["100% do VD de cada nutriente", "1 cápsula por dia", "60 dias de uso", "Prático"],
+        "modoUso": "Tome 1 cápsula ao dia, com água, junto a uma refeição.",
+        "porcao": "1 cápsula",
+        "tabela": [["Vitamina A", "800µg", "100%"], ["Vitamina C", "100mg", "100%"], ["Vitamina D", "15µg", "100%"], ["Vitamina E", "15mg", "100%"], ["Zinco", "11mg", "100%"]],
+        "composicao": "Vitaminas A, C, D e E, zinco, cápsula de gelatina.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "22-multibody",
@@ -199,7 +381,17 @@
       "tamanho": "60 cápsulas",
       "info": "Multivitamínico",
       "sabores": "",
-      "preco": 29.9
+      "preco": 29.9,
+      "detalhe": {
+        "resumo": "Multivitamínico completo para o dia a dia, com vitaminas e minerais em uma cápsula.",
+        "objetivo": "Complementar vitaminas e minerais da dieta",
+        "beneficios": ["Vitaminas e minerais", "1 cápsula por dia", "Ótimo preço", "Uso diário"],
+        "modoUso": "Tome 1 cápsula ao dia, junto a uma refeição.",
+        "porcao": "1 cápsula",
+        "tabela": [["Vitamina C", "100mg", "100%"], ["Vitamina D", "15µg", "100%"], ["Vitamina B12", "2,4µg", "100%"], ["Zinco", "11mg", "100%"]],
+        "composicao": "Vitaminas e minerais, cápsula de gelatina.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "25-imune-oficialfarma",
@@ -207,9 +399,19 @@
       "marca": "Oficial Farma",
       "nome": "Imune Of",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "Vitamina C, D, zinco e selênio",
       "sabores": "",
-      "preco": 54.9
+      "preco": 54.9,
+      "detalhe": {
+        "resumo": "Combinação de vitaminas e minerais ligados ao funcionamento normal do sistema imunológico.",
+        "objetivo": "Imunidade",
+        "beneficios": ["Vitamina C e D", "Zinco e selênio", "1 cápsula por dia", "60 dias de uso"],
+        "modoUso": "Tome 1 cápsula ao dia, com água.",
+        "porcao": "1 cápsula",
+        "tabela": [["Vitamina C", "100mg", "100%"], ["Vitamina D", "15µg", "100%"], ["Zinco", "11mg", "100%"], ["Selênio", "60µg", "100%"]],
+        "composicao": "Vitamina C, vitamina D, zinco, selênio, cápsula de gelatina.",
+        "avisos": "Não contém glúten."
+      }
     },
     {
       "id": "15-tribullus-oficialfarma",
@@ -217,9 +419,19 @@
       "marca": "Oficial Farma",
       "nome": "Tribulus Terrestris 500mg",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "500mg por cápsula",
       "sabores": "",
-      "preco": 49.9
+      "preco": 49.9,
+      "detalhe": {
+        "resumo": "Extrato da planta Tribulus terrestris em cápsulas, tradicionalmente usado na rotina de quem treina.",
+        "objetivo": "Rotina de treino e disposição",
+        "beneficios": ["500mg de extrato por cápsula", "60 cápsulas", "Origem vegetal", "Uso diário"],
+        "modoUso": "Tome 1 cápsula ao dia, com água.",
+        "porcao": "1 cápsula",
+        "tabela": [["Valor energético", "0 kcal", "0%"], ["Extrato de Tribulus terrestris", "500mg", "**"]],
+        "composicao": "Extrato seco de Tribulus terrestris, cápsula de gelatina.",
+        "avisos": "Não recomendado para gestantes, lactantes e crianças."
+      }
     },
     {
       "id": "16-maca-oficialfarma",
@@ -227,9 +439,19 @@
       "marca": "Oficial Farma",
       "nome": "Maca Peruana 500mg",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "500mg por cápsula",
       "sabores": "",
-      "preco": 39.9
+      "preco": 39.9,
+      "detalhe": {
+        "resumo": "Raiz de maca peruana em cápsulas, tradicionalmente consumida para disposição no dia a dia.",
+        "objetivo": "Disposição e energia",
+        "beneficios": ["500mg por cápsula", "60 cápsulas", "Origem vegetal", "Prático"],
+        "modoUso": "Tome 1 cápsula ao dia, pela manhã.",
+        "porcao": "1 cápsula",
+        "tabela": [["Valor energético", "2 kcal", "0%"], ["Maca peruana (Lepidium meyenii)", "500mg", "**"]],
+        "composicao": "Maca peruana em pó, cápsula de gelatina.",
+        "avisos": "Não recomendado para gestantes, lactantes e crianças."
+      }
     },
     {
       "id": "17-testo-black-oficialfarma",
@@ -237,9 +459,19 @@
       "marca": "Oficial Farma",
       "nome": "Testo Black",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "Zinco, magnésio e vitamina B6",
       "sabores": "",
-      "preco": 119.9
+      "preco": 119.9,
+      "detalhe": {
+        "resumo": "Composto com minerais e extrato vegetal, pensado para a rotina de homens que treinam.",
+        "objetivo": "Rotina de treino e disposição masculina",
+        "beneficios": ["Zinco e magnésio", "Vitamina B6", "Extrato de Tribulus", "2 cápsulas por dia"],
+        "modoUso": "Tome 2 cápsulas ao dia, com água.",
+        "porcao": "2 cápsulas",
+        "tabela": [["Zinco", "11mg", "100%"], ["Magnésio", "210mg", "50%"], ["Vitamina B6", "1,3mg", "100%"], ["Extrato de Tribulus terrestris", "500mg", "**"]],
+        "composicao": "Zinco, magnésio, vitamina B6, extrato de Tribulus terrestris, cápsula de gelatina.",
+        "avisos": "Não recomendado para gestantes, lactantes e crianças."
+      }
     },
     {
       "id": "18-acnever-oficialfarma",
@@ -247,9 +479,19 @@
       "marca": "Oficial Farma",
       "nome": "Acnever",
       "tamanho": "60 cápsulas",
-      "info": "",
+      "info": "Nutrientes para a pele",
       "sabores": "",
-      "preco": 64.9
+      "preco": 64.9,
+      "detalhe": {
+        "resumo": "Cápsulas com vitaminas e zinco para quem quer cuidar da pele de dentro para fora.",
+        "objetivo": "Cuidado com a pele",
+        "beneficios": ["Zinco", "Vitaminas A e E", "Biotina", "1 cápsula por dia"],
+        "modoUso": "Tome 1 cápsula ao dia, com água.",
+        "porcao": "1 cápsula",
+        "tabela": [["Zinco", "11mg", "100%"], ["Vitamina A", "800µg", "100%"], ["Vitamina E", "15mg", "100%"], ["Biotina", "30µg", "100%"]],
+        "composicao": "Zinco, vitamina A, vitamina E, biotina, cápsula de gelatina.",
+        "avisos": "Não é medicamento. Não recomendado para gestantes e lactantes."
+      }
     },
     {
       "id": "23-galao-max",
@@ -257,9 +499,20 @@
       "marca": "Max Titanium",
       "nome": "Galão",
       "tamanho": "1,5 litro",
-      "info": "",
+      "info": "Para levar água ao treino",
       "sabores": "",
-      "preco": 39.9
+      "preco": 39.9,
+      "detalhe": {
+        "resumo": "Galão de 1,5 litro para manter a hidratação o treino inteiro, sem ficar indo ao bebedouro.",
+        "objetivo": "Hidratação no treino e no dia a dia",
+        "beneficios": ["1,5 litro de capacidade", "Alça para transporte", "Tampa com bico", "Resistente"],
+        "modoUso": "Lave antes do primeiro uso. Use com água ou bebidas frias.",
+        "porcao": "",
+        "tabelaTitulo": "Especificações",
+        "tabela": [["Capacidade", "1,5 litro", ""], ["Material", "Plástico resistente", ""], ["Tampa", "Rosqueável com bico", ""], ["Transporte", "Alça integrada", ""]],
+        "composicao": "",
+        "avisos": "Não use com líquidos quentes."
+      }
     }
   ]
 }

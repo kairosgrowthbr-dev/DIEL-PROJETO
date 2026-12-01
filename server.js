@@ -1,4 +1,5 @@
-// Servidor local do projeto DIEL (espelho estático de berzerk.com.br).
+// Servidor local do projeto DIEL.
+// Serve site/diel (gerado por `npm run build`) e, como apoio, os arquivos do slider em site/berzerk.com.br.
 // Sem dependências: `npm start` -> http://localhost:3000 e http://<IP-da-rede>:3000
 const http = require('http');
 const fs = require('fs');
@@ -7,7 +8,8 @@ const os = require('os');
 
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
-const ROOT = path.join(__dirname, 'site', 'berzerk.com.br');
+const ROOTS = [path.join(__dirname, 'site', 'diel'), path.join(__dirname, 'site', 'berzerk.com.br')];
+const HOME = path.join(ROOTS[0], 'index.html');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -25,12 +27,14 @@ const localize = (s) => s
   .replace(/\/\/(www\.)?berzerk\.com\.br\//g, '/');
 
 function resolveFile(urlPath) {
-  let rel = decodeURIComponent(urlPath.split('?')[0].split('#')[0]);
-  const base = path.normalize(path.join(ROOT, rel));
-  if (!base.startsWith(ROOT)) return null;
-  const candidates = [base, path.join(base, 'index.html'), base + '.html'];
-  for (const c of candidates) {
-    try { if (fs.statSync(c).isFile()) return c; } catch {}
+  let rel;
+  try { rel = decodeURIComponent(urlPath.split('?')[0].split('#')[0]); } catch { return null; }
+  for (const ROOT of ROOTS) {
+    const base = path.normalize(path.join(ROOT, rel));
+    if (!base.startsWith(ROOT)) continue;
+    for (const c of [base, path.join(base, 'index.html'), base + '.html']) {
+      try { if (fs.statSync(c).isFile()) return c; } catch {}
+    }
   }
   return null;
 }
@@ -38,7 +42,7 @@ function resolveFile(urlPath) {
 http.createServer((req, res) => {
   const file = resolveFile(req.url);
   // Páginas não espelhadas (produtos, coleções...) caem na home.
-  const target = file || (path.extname(req.url.split('?')[0]) ? null : path.join(ROOT, 'index.html'));
+  const target = file || (path.extname(req.url.split('?')[0]) ? null : HOME);
   if (!target) { res.writeHead(404); return res.end('Not found'); }
   const ext = path.extname(target).toLowerCase();
   const type = TYPES[ext] || 'application/octet-stream';

@@ -2,10 +2,11 @@
   "name": "diel-projeto",
   "version": "1.0.0",
   "private": true,
-  "description": "Projeto DIEL - site local (espelho de berzerk.com.br)",
+  "description": "DIEL Suplementos - site local gerado a partir de catalogo.json",
   "scripts": {
+    "build": "node scripts/build.js",
+    "prestart": "node scripts/build.js",
     "start": "node server.js",
-    "dev": "node --watch server.js",
-    "catalogo": "node scripts/catalogo.js"
+    "dev": "node --watch server.js"
   }
 }
