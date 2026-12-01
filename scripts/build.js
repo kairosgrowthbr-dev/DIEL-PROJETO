@@ -174,7 +174,7 @@ function faixa() {
   const itens = dados.faixa || [];
   if (!itens.length) return '';
   const trilho = (lista) => { const um = lista.map((t) => `<span>${esc(t)}</span>`).join(''); return `<div class="tk__trk">${um}${um}${um}${um}</div>`; };
-  return `<div class="ponte"><div class="tk tk--b" aria-hidden="true">${trilho([...itens].reverse())}</div><div class="tk tk--a" role="marquee" aria-label="${esc(itens.join(' · '))}">${trilho(itens)}</div></div>`;
+  return `<div class="ponte"><div class="tk" role="marquee" aria-label="${esc(itens.join(' · '))}">${trilho(itens)}</div></div>`;
 }
 
 // ---------- home: apresentação ----------
