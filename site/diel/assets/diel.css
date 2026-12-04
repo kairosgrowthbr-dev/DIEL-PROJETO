@@ -928,3 +928,16 @@ main{overflow-x:clip}
 .dev2 span{line-height:1.15}
 .dev2 small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .dev2 b{display:block;margin-top:5px;font-family:var(--disp);font-size:24px;letter-spacing:.01em;background:linear-gradient(90deg,#f1ece0,#c9a961 50%,#6fd394);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Crédito Dalas Marketing: "Desenvolvido por" + logo pequena, no fim do rodapé ---------- */
+.dev2{display:none}
+.ft__dev{display:flex;justify-content:center;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.dev3{display:inline-flex;align-items:center;gap:14px;color:var(--mut);opacity:.85;transition:opacity .25s}
+.dev3:hover{opacity:1}
+.dev3__por{font-size:12.5px;font-weight:400;color:#bdbdbd}
+.dev3__mk{display:inline-flex;align-items:center;gap:6px}
+.dev3__mk img{width:18px;height:22px;object-fit:contain}
+.dev3__nm{display:flex;flex-direction:column;line-height:1}
+.dev3__nm b{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.01em;color:#f2f2f2}
+.dev3__nm small{margin-top:2px;font-size:7.5px;letter-spacing:.06em;color:#9a9a9a;text-align:right}
+@media(max-width:600px){.ft__dev{padding-bottom:64px}}
