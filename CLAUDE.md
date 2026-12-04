@@ -53,7 +53,7 @@ npm run build    # só regenera o site
   - Depois, "Você também pode gostar" e o bloco "Tem dúvida? Precisa de ajuda?" com WhatsApp.
 - **Carrinho** (salvo no navegador): abre na direita ao adicionar. "Finalizar pelo WhatsApp" manda o pedido pronto.
 - **Chat simulado do Diel:** botão verde pequeno com o **logo do WhatsApp** (a foto do Diel só aparece dentro do chat). A conversa estilo WhatsApp muda conforme a página e termina num link real `wa.me`.
-- **Rodapé:** crédito pequeno, numa linha própria e centralizada bem no fim do site: "Desenvolvido por" + logo pequena (asa da Dalas + "**Dalas**" com "Marketing" miúdo embaixo), com link para o site da Dalas. Sem cartão, sem botão, nada chamativo. Fica centralizado para a bolinha do WhatsApp não cobrir.
+- **Rodapé:** crédito embaixo do texto "Suplementos originais das melhores marcas…", na coluna da loja: "Desenvolvido por" + logo (asa da Dalas + "**Dalas**" com "Marketing" pequeno embaixo), com link para o site da Dalas. Tamanho bem perceptível (nome ~28px), mas sem cartão, sem botão, nada chamativo.
 
 ## Regras do dono (seguir sempre)
 
